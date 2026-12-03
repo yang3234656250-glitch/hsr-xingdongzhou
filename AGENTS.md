@@ -264,3 +264,4 @@
 - tv 238：效果条件 `wxa`（字段 wxA）：1 = 升格（欢愉万相，wxActive）期间且星神★阿哈 <2 魂，2 = 升格期间且阿哈 ≥2 魂，-1 = 没升格时。开拓者•欢愉主角光环。
 - tv 239：settleDmg 结算追击标记时 `killK = "f"`；效果条件 `kf`（字段 killF）= kill 触发只算追加攻击造成的消灭（同 ku）。不死途罪途后半。
 - tv 240：settleDmg 结算持续伤害类 dotRecs 时 `killK = "d"`（sup / fixed / swq 直接伤害仍 "a"，终结技键 "u"）；效果条件 `kac`（字段 killAct）= kill 只算 killK a / u。希儿天赋。
+- tv 241 / 242：`killRec`（settleDmg 结算行动记录时），kac 的 kill 效果在持有者自己 why "kill" 的额外回合里不生效（希儿【再现】）；召唤物模板 `xtk`：额外回合行动后对它 count own 的增益 endTurn（小伊卡）。
