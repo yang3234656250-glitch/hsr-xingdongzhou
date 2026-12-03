@@ -249,3 +249,4 @@
 - tv 207：伤害增益属性 `eatk`（敌人攻击力降低 %，挂敌人、算负面效果），开了敌人伤害时 `eAtkOf` 乘 (1 − dbSnap(en) 里 eatk 之和 / 100)；加拉赫【酒花奔涌】。
 - tv 208：伤害条件 `ec.lyr`（"键"：数值 × 持有者身上同一施放者 `施放者id:键` 那组增益的层数 b.n，没有 = 不生效；花火【谜诡】按【幻相】"hx:dvuln" 层数）。
 - tv 209 / 210：托帕 E1 用 aFua + hbk + ec.ebk 叠层；dbAmt 的 srcBt（sbt）扩到 atk / def = 卡片面板 + 基础 × dbSnap 里 atkP/defP % + atkF/defF（`dbAmtG` 防递归：重算里用到的其他 dy 增益按面板），砂金杠杆、刻律德菈来者加 dy + sbt。
+- tv 211 / 212：dbAmt 里 dyn 增益的速度门槛 ms 在最前面统一检查（固定数值的也看）；srcBt 扩到 cr / cd（卡片 + dbSnap 里不限伤害类型的同属性增益）；新字段 `amn`（DB 同名）= 按属性算时属性低于它整条为 0（真珠洞察万物 2400）。
