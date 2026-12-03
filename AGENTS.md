@@ -267,3 +267,4 @@
 - tv 241 / 242：`killRec`（settleDmg 结算行动记录时），kac 的 kill 效果在持有者自己 why "kill" 的额外回合里不生效（希儿【再现】）；召唤物模板 `xtk`：额外回合行动后对它 count own 的增益 endTurn（小伊卡）。
 - tv 243 / 244：annRec 给有 lossAcc 的角色记 rec.lost / lhm（刃 1 魂强化普攻）；模板 `x.tAcc` [状态, 上限 %]：持有者有该状态时 fireEv hpLoss 的数值累计到 u.tacc，开大时记 um.tacc / um.thm 并清零；XR `tacc`（v × tacc / thm）。符玄 6 魂。
 - tv 245（差异清单第 119 批）：丹恒•腾荒 E2 护盾 ×2 = E2 里再放两条和天赋 / 峥嵘一样的护盾（nc 1 + pri 1，排在消耗强化次数的追加攻击之前），同组 dh 叠加受 shc 上限。
+- tv 246（差异清单第 120 批）：昔涟大地之诗护盾 150% = 丹恒•腾荒卡 t tgd evtp 1415 给自己状态【大地之诗护盾】，龙灵行动时（t ally aw sm ns）再给半份天赋 / 峥嵘护盾，最后同条件移除状态（列表顺序在护盾后面）。官方参数 #5 = 1.5。
