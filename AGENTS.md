@@ -254,3 +254,4 @@
 - tv 214～216：火花兔子戏法 / 绯英书中折花无视防御在 dmgCalc 按 rec.wx（第 2 档 = 队里星神★阿哈 2 魂），阿哈固有行迹 defI 改成相加；XR 字段 `skPath`（战技最新目标 skPickAt 的命途在列表里才算）、`elSk`（附加伤害属性 = 那个目标的属性，riderDmg 里用局部 rEl 代替 r.el），三月七（巡猎）【师父】。
 - tv 217：XR 字段 `recSt`（这次行动记录 rec.sts 里有这个状态才算）；三月七（巡猎）【段数+2】（终结技获得、强普后解除，dmgCalc 1224 b2 × 5/3）。
 - tv 218～221：丹恒•饮月 E6 nx b2；丹恒•腾荒 E6 易伤 t skill；昔涟 E6 防御降低用状态【真我已触发】；新条件 `evtp`（字段 evTpl）= 事件对象是这个模板（tgd 的事件对象 = 施放者：昔涟对丹恒•腾荒施放献予「大地」之诗）。
+- tv 222～224：Saber 风王铁槌 cntE fill 消耗时记 `curRec.cfill`，dmgCalc 1014 s 按点数加倍率；Archer 守护者 spChg + spr + nsp；持续伤害 dot 新字段 `frz`（挂上时敌人 frozen = true，和击破冻结同一套：回合开始先结算附加伤害再跳过回合）。
