@@ -302,3 +302,4 @@
 - tv 278（差异清单第 152 批）：字段 bkd1（e.brkDmg）= 持有者 brkd 造成击破伤害时也对那个敌人触发一次这条 break 效果（brkBy = 持有者）；梦应归于何处。
 - tv 279（差异清单第 153 批）：灼尽炼狱的新骸【炼狱】= state t ally aw self aa skill tg ehit d 2 + 暴伤 start ec est 炼狱（“给敌人挂状态 + 增益带 ec est”的写法）。
 - tv 280（差异清单第 154 批）：椒丘 E4 = dbuf eatk enemies bk st:椒丘结界（跟着状态结束）。
+- tv 281（差异清单第 155 批）：条件 hfe（e.hitFirst）= 这次击中的敌人里有第一个敌人（已加进 condX 的调用条件）；真理医生智者的短见。
