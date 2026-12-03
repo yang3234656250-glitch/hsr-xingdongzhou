@@ -251,3 +251,4 @@
 - tv 209 / 210：托帕 E1 用 aFua + hbk + ec.ebk 叠层；dbAmt 的 srcBt（sbt）扩到 atk / def = 卡片面板 + 基础 × dbSnap 里 atkP/defP % + atkF/defF（`dbAmtG` 防递归：重算里用到的其他 dy 增益按面板），砂金杠杆、刻律德菈来者加 dy + sbt。
 - tv 211 / 212：dbAmt 里 dyn 增益的速度门槛 ms 在最前面统一检查（固定数值的也看）；srcBt 扩到 cr / cd（卡片 + dbSnap 里不限伤害类型的同属性增益）；新字段 `amn`（DB 同名）= 按属性算时属性低于它整条为 0（真珠洞察万物 2400）。
 - tv 213：hbup 也认 srcS（按施放者属性换算，走 dbAmt：v% × 属性 + flat，dcap 上限，srcBt 按战斗中的值）；灵砂朱燎、加拉赫崭新配方。
+- tv 214～216：火花兔子戏法 / 绯英书中折花无视防御在 dmgCalc 按 rec.wx（第 2 档 = 队里星神★阿哈 2 魂），阿哈固有行迹 defI 改成相加；XR 字段 `skPath`（战技最新目标 skPickAt 的命途在列表里才算）、`elSk`（附加伤害属性 = 那个目标的属性，riderDmg 里用局部 rEl 代替 r.el），三月七（巡猎）【师父】。
