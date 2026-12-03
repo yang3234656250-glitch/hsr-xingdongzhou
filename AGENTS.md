@@ -288,3 +288,4 @@
 - tv 264（差异清单第 138 批）：u.skChain = 连续施放战技次数（onAction：正常回合 1，紧接着的额外回合 +1）；字段 xc（e.orChain）= 战技点 > maxSP 时事件对象 skChain ≥ N 也算满足；teamFire 里 maxSP 条件在扣每回合次数之前判断（不满足不占次数）。远坂凛。
 - tv 265（差异清单第 139 批）：素裳 E2 受到伤害 −20%：ebr（主目标破韧，剑势必定触发）默认开，按概率的默认关。
 - tv 266（差异清单第 140 批）：伤害增益字段 sg（e.stGain）= 每次叠的层数 = 这次计数增加的点数（addCnt 发 cntUp 时设 cntGain）；Saber 星之冠冕 / E2 改 t cntUp。
+- tv 267（差异清单第 141 批）：条件 agt（e.atkGt，事件对象（召唤物按主人）卡片攻击力是否大于持有者）。**注意**：新加的效果条件要同时加进 applyIn 里调用 condX 的那个大 if（mBe / mAtk / eWl …），不然 condX 根本不会被调用——tv 250 的 eDef、tv 253 的 hitMin 当时漏了（一直生效），这一批一起补上。
