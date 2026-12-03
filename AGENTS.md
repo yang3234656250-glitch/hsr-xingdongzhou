@@ -273,3 +273,4 @@
 - tv 249（差异清单第 123 批）：愿虹光永驻天空 = hpcost 带 ra（e.rainAcc）把实际损失累计到 src.rainAcc；annRec 里装备者的忆灵（DMGX.mem 有这个 key）下一次行动记 rec.rain / rainR 并清空；memDmgOf 现在是包装（原函数改名 memDmgOf0），按 r 的各乘区加附加伤害。
 - tv 250（差异清单第 124 批）：效果条件 edf（e.eDef）= 这次击中的敌人（hitEns）里有带防御力降低（kind d、st defRed、v>0）的；新手任务开始前改用它。
 - tv 251（差异清单第 125 批）：效果字段 pb（e.perBas）= 触发一次后持有者要再施放 N 次普攻（u.bN，onAction 计，强普也算）才能再触发；firedMap 键 `id:效果id:pb`。欢迎来到银河城。
+- tv 252（差异清单第 126 批）：目标 nxt = 除自己外行动序列上最先行动的我方单位（dist / spdOf 最小；倒计时、离场、界外、noTurn 不算，排着的额外回合不算）；但战斗还未结束的战技增伤用它。
