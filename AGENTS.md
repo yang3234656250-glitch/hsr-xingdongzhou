@@ -296,3 +296,4 @@
 - tv 272（差异清单第 146 批）：驶向第二次生命加一条 t turn 的同组速度（每回合开始按当时击破特攻判断）。注意：t start 的 or 不能写 turn（回合开始的循环只认 trigger === "turn"），要另加一条。
 - tv 273（差异清单第 147 批）：字段 otn（e.ownTurn）= 事件对象就是当前行动记录的行动者（curRec.uid）才生效；让告别，更美一些【冥花】。
 - tv 274（差异清单第 148 批）：行于流逝的岸 = state t atk aw self tg ehit【泡影】d 1 + 两条增伤 ec est 泡影。
+- tv 275（差异清单第 149 批）：烦恼着，幸福着 = state t fua tg ehit【温驯】+ 暴伤 ec est 温驯。
