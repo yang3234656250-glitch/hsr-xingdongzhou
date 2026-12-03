@@ -301,3 +301,4 @@
 - tv 277（差异清单第 151 批）：字段 ns2（e.needSt2）= 第二个“拥有状态”条件（看效果持有者自己，! 开头 = 没有）；爱如此刻永恒按忆灵种类给【空白】/【诗行】。忆灵按“对我方施放”（ika、德谬歌额外回合）/“对敌方施放”（garment、mimi、band、evernight、dragon、khaslana）分，以后同类光锥照这个分法。
 - tv 278（差异清单第 152 批）：字段 bkd1（e.brkDmg）= 持有者 brkd 造成击破伤害时也对那个敌人触发一次这条 break 效果（brkBy = 持有者）；梦应归于何处。
 - tv 279（差异清单第 153 批）：灼尽炼狱的新骸【炼狱】= state t ally aw self aa skill tg ehit d 2 + 暴伤 start ec est 炼狱（“给敌人挂状态 + 增益带 ec est”的写法）。
+- tv 280（差异清单第 154 批）：椒丘 E4 = dbuf eatk enemies bk st:椒丘结界（跟着状态结束）。
