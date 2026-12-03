@@ -285,3 +285,4 @@
 - tv 261（差异清单第 135 批）：知更鸟•晴歌 E1 = memDmgOf 包装里 bandRec(u, a)：上一次晴空乐手行动后的我方行动 / 终结技伤害 + 上次剩 50%，× (11% + a.oc × 0.1%) 真实伤害；缓存 a.__brec。
 - tv 262（差异清单第 136 批）：目标 erest = 除第一个敌人外的敌人（doDBuf 的敌方目标列表里也加了 erest）；昔涟诡计之诗分 efirst −20% / erest −12%。
 - tv 263（差异清单第 137 批）：千冶•刃千锻魂 = t hit ns 无量忿怒 tg hsrc 的煞火缠身两条（同 bk shd / shv）；doDBuf 敌方目标列表加 hsrc。
+- tv 264（差异清单第 138 批）：u.skChain = 连续施放战技次数（onAction：正常回合 1，紧接着的额外回合 +1）；字段 xc（e.orChain）= 战技点 > maxSP 时事件对象 skChain ≥ N 也算满足；teamFire 里 maxSP 条件在扣每回合次数之前判断（不满足不占次数）。远坂凛。
