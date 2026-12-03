@@ -272,3 +272,4 @@
 - tv 248（差异清单第 122 批）：海洋为何而歌魂迷 = 光锥 dbuf enemies vuln sc d，ec {dk: own, dbn: 6}；fixTpl248 对装备 23047 的卡 applyEquip。
 - tv 249（差异清单第 123 批）：愿虹光永驻天空 = hpcost 带 ra（e.rainAcc）把实际损失累计到 src.rainAcc；annRec 里装备者的忆灵（DMGX.mem 有这个 key）下一次行动记 rec.rain / rainR 并清空；memDmgOf 现在是包装（原函数改名 memDmgOf0），按 r 的各乘区加附加伤害。
 - tv 250（差异清单第 124 批）：效果条件 edf（e.eDef）= 这次击中的敌人（hitEns）里有带防御力降低（kind d、st defRed、v>0）的；新手任务开始前改用它。
+- tv 251（差异清单第 125 批）：效果字段 pb（e.perBas）= 触发一次后持有者要再施放 N 次普攻（u.bN，onAction 计，强普也算）才能再触发；firedMap 键 `id:效果id:pb`。欢迎来到银河城。
