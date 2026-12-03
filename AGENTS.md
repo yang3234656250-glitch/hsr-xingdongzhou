@@ -298,3 +298,4 @@
 - tv 274（差异清单第 148 批）：行于流逝的岸 = state t atk aw self tg ehit【泡影】d 1 + 两条增伤 ec est 泡影。
 - tv 275（差异清单第 149 批）：烦恼着，幸福着 = state t fua tg ehit【温驯】+ 暴伤 ec est 温驯。
 - tv 276（差异清单第 150 批）：sk（smOnly）支持列表；skx（e.smX）= 只在忆灵额外回合里算的忆灵 key；胜利只在朝夕间改 sk ["ika"] + skx ["demiurge"]。
+- tv 277（差异清单第 151 批）：字段 ns2（e.needSt2）= 第二个“拥有状态”条件（看效果持有者自己，! 开头 = 没有）；爱如此刻永恒按忆灵种类给【空白】/【诗行】。忆灵按“对我方施放”（ika、德谬歌额外回合）/“对敌方施放”（garment、mimi、band、evernight、dragon、khaslana）分，以后同类光锥照这个分法。
