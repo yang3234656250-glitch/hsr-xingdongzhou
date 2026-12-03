@@ -303,3 +303,4 @@
 - tv 279（差异清单第 153 批）：灼尽炼狱的新骸【炼狱】= state t ally aw self aa skill tg ehit d 2 + 暴伤 start ec est 炼狱（“给敌人挂状态 + 增益带 ec est”的写法）。
 - tv 280（差异清单第 154 批）：椒丘 E4 = dbuf eatk enemies bk st:椒丘结界（跟着状态结束）。
 - tv 281（差异清单第 155 批）：条件 hfe（e.hitFirst）= 这次击中的敌人里有第一个敌人（已加进 condX 的调用条件）；真理医生智者的短见。
+- tv 282（差异清单第 156 批）：赛飞儿天赋追加攻击加 hfe（老主顾按第一个敌人）。
