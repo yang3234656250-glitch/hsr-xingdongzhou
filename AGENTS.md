@@ -257,3 +257,4 @@
 - tv 222～224：Saber 风王铁槌 cntE fill 消耗时记 `curRec.cfill`，dmgCalc 1014 s 按点数加倍率；Archer 守护者 spChg + spr + nsp；持续伤害 dot 新字段 `frz`（挂上时敌人 frozen = true，和击破冻结同一套：回合开始先结算附加伤害再跳过回合）。
 - tv 225 / 226：伤害条件 `ec.frz`（目标处于冻结 en.frozen）；`edbAll()` 多存 `fz`，XR 字段 `frzAny`（主目标冻结才算）。米沙传冲、彦卿 E1 默认开。
 - tv 227～232：瓦尔特失重防御降低 ec est；昔涟 E2 用状态【德谬歌增益记录】按不同目标叠层；Archer E1 tsp 6 + ac 1；迷迷【迷迷充能满】状态（帮你在迷迷行动时拉条）；`acR: "end"`（计数键后缀 |RE，“每回合 N 次”在持有者回合结束时清零，远坂凛自在远坂流）。
+- tv 233 / 234：真珠 / 惊魂夜额外治疗 tg lowhp；新目标 `lowhpc`（当前生命值数值最低的角色，不含召唤物 / 忆灵），纵然山河万程。光锥数据改了的批次照旧在生成的 fixTplN 里对装了它的卡 applyEquip。
