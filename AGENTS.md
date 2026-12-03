@@ -263,3 +263,4 @@
 - tv 237：新目标 `hsrc`（受到攻击时的攻击者敌人：apply 的 hit 在 fireEv 前记 `hitSrc`）；XR `cnt: "st:状态名"` = 这次行动时身上有这个状态的敌人数（rec.eAll.st）。克拉拉【反击标记】。
 - tv 238：效果条件 `wxa`（字段 wxA）：1 = 升格（欢愉万相，wxActive）期间且星神★阿哈 <2 魂，2 = 升格期间且阿哈 ≥2 魂，-1 = 没升格时。开拓者•欢愉主角光环。
 - tv 239：settleDmg 结算追击标记时 `killK = "f"`；效果条件 `kf`（字段 killF）= kill 触发只算追加攻击造成的消灭（同 ku）。不死途罪途后半。
+- tv 240：settleDmg 结算持续伤害类 dotRecs 时 `killK = "d"`（sup / fixed / swq 直接伤害仍 "a"，终结技键 "u"）；效果条件 `kac`（字段 killAct）= kill 只算 killK a / u。希儿天赋。
