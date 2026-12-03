@@ -248,3 +248,4 @@
 - tv 199～204（差异清单第 73～78 批）：XR 字段 `pbk`（触发概率：这次行动主目标处于弱点击破状态 rec.ebk 时 v ÷ pbk = 必定发动，素裳【剑势】）；流萤死星过载在 dmgCalc 里按 tidOf "1310" + key s2 加 0.2 / 0.1 × 击破特攻（卡片 be + 快照 be，最多 360%）；桂乃芬【吞火】用 dotHit dki 灼烧 → evt 叠层（dbuf st / ste）。
 - tv 207：伤害增益属性 `eatk`（敌人攻击力降低 %，挂敌人、算负面效果），开了敌人伤害时 `eAtkOf` 乘 (1 − dbSnap(en) 里 eatk 之和 / 100)；加拉赫【酒花奔涌】。
 - tv 208：伤害条件 `ec.lyr`（"键"：数值 × 持有者身上同一施放者 `施放者id:键` 那组增益的层数 b.n，没有 = 不生效；花火【谜诡】按【幻相】"hx:dvuln" 层数）。
+- tv 209 / 210：托帕 E1 用 aFua + hbk + ec.ebk 叠层；dbAmt 的 srcBt（sbt）扩到 atk / def = 卡片面板 + 基础 × dbSnap 里 atkP/defP % + atkF/defF（`dbAmtG` 防递归：重算里用到的其他 dy 增益按面板），砂金杠杆、刻律德菈来者加 dy + sbt。
