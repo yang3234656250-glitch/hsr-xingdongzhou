@@ -270,3 +270,4 @@
 - tv 246（差异清单第 120 批）：昔涟大地之诗护盾 150% = 丹恒•腾荒卡 t tgd evtp 1415 给自己状态【大地之诗护盾】，龙灵行动时（t ally aw sm ns）再给半份天赋 / 峥嵘护盾，最后同条件移除状态（列表顺序在护盾后面）。官方参数 #5 = 1.5。
 - tv 247（差异清单第 121 批）：XR kind "ultP" = v × 持有者最近一次终结技的伤害（ultDmgOf，缓存在 mark.__ud），ut = 持续到第一个敌人行动几次；同一时刻只算 seq 排在终结技后面的行动。希儿 E6 乱蝶 30% 真实伤害。
 - tv 248（差异清单第 122 批）：海洋为何而歌魂迷 = 光锥 dbuf enemies vuln sc d，ec {dk: own, dbn: 6}；fixTpl248 对装备 23047 的卡 applyEquip。
+- tv 249（差异清单第 123 批）：愿虹光永驻天空 = hpcost 带 ra（e.rainAcc）把实际损失累计到 src.rainAcc；annRec 里装备者的忆灵（DMGX.mem 有这个 key）下一次行动记 rec.rain / rainR 并清空；memDmgOf 现在是包装（原函数改名 memDmgOf0），按 r 的各乘区加附加伤害。
