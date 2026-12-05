@@ -2,7 +2,9 @@
 用法：python3 tools/build_monstat.py index.html <敌人数据目录：MonsterConfig.json、MonsterTemplateConfig.json、MonsterSkillConfig.json、EliteGroup.json、HardLevelGroup.json、TextMapCHS.json>
 写入 MON.hl = [[攻击倍数, 生命倍数], …]（等级 1 起，等级成长组 1——现有敌人全是这一组）；MON.m[].a / .h = 1 级时的攻击力 / 生命值（基础值 × 怪物修正 × 精英组），
 MON.m[].x = {技能下标: [主目标倍率, 相邻 / 其他目标倍率, 段数]}（ParamList 第 1 个数 = 主目标倍率；扩散 / 横扫第 2 个数比第 1 个小时是相邻倍率；弹射 / 扫射按段数）。
-同名敌人取最常见的一组配置。"""
+同名敌人取最常见的一组配置。
+注意（2026-12-04 敌人第 16 批）：这里没核对那组配置的技能和模板是不是同一套，杰帕德等 4 个模板因此取错过，已由 tools/enemy16.py 改正。
+不要再整份重跑这个脚本（会盖掉 enemy16 和之前各批 enemy*.py / mon149*.py 的手工修正）；新敌人用 tools/monlib.py 的 Mon.build。"""
 import sys, json, re, collections
 P, D = sys.argv[1], sys.argv[2]
 L = lambda n: json.load(open(f'{D}/{n}.json', encoding='utf-8'))
