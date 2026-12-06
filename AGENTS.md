@@ -320,3 +320,4 @@
 - tv 294（用户定夺 A5）：盾反 608 / 913 / 914 → ctr 607 穿刺，复还 1056 → 1057、新加 1398（缃叶之杪）→ 1139；MON.sk.cts = 只算单体攻击（ctrHit 里 hitEns().length === 1）。这些招只加进 MON.m.k，没进默认 q。
 - tv 295（差异清单第 165 批）：ec.pl = 出手时我方持有的笑点 ≥ N（残泪）；齐颂 gk；溯忆 smEnd 也清忆灵 lc2。
 - tv 296（差异清单第 166 批）：hitd 不带 hitK 时可用 mode atk / def（value% 属性），记录 r.xk（伤害键，默认 x 附加伤害；hxk）+ pen（× 这次打到的敌人数），dotDmgOf 按 r.xk 走 dmgCalc（会暴击）。
+- tv 297（差异清单第 167 批）：dbuf tEl "self" = 挂增益时换成施放者的属性字；DB nrf → e.noRf（目标已有这组增益不再挂、不刷新）；dot 目标可用 hsrc。
