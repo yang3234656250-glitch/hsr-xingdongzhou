@@ -318,3 +318,4 @@
 - tv 292（用户要求）：银狼卡上的「隐藏分」设置块（swBlockHtml）删了。被追踪的银狼卡能量区 = swEnergyHtml（上限 / 开局 / 门槛 / 每次开大扣 / 达到门槛自动开大，仍写 S.sw，data-s）+ 普通「开大时机」；其余规则是卡上的普通效果行 type "swr"（SWR 表：sk 规则键，swv 数值，swt / sws 文本 / 下拉，off 开关），simulate() 开头 syncSw() 写回 S.sw，引擎照旧读 S.sw。勾 / 取消“银狼（追踪隐藏分）”、套银狼模板、迁移时用 ensureSwEff 补齐（只加缺的）。autoAt 不再用，自动开大 = 达到 gate。
 - tv 293（用户定夺 D1 / D4 / D7 / E1）：dbuf 作用范围 sc "bsu"（只普攻 / 战技 / 终结技）/ "nbsu"（除这三种）；ec.nest = 目标没有某状态；DB nsa → e.nsAs（队友触发里行动者是自己且这次是“视为追加攻击”时跳过，不占次数；aFua 的 teamFire 期间 fuaAs = as）；DB fa → e.firstAct（first 按 turnSeq 记，同一回合内可再触发）；ON293 迁移把 tv 116～132 漏开的 10 条打开。
 - tv 294（用户定夺 A5）：盾反 608 / 913 / 914 → ctr 607 穿刺，复还 1056 → 1057、新加 1398（缃叶之杪）→ 1139；MON.sk.cts = 只算单体攻击（ctrHit 里 hitEns().length === 1）。这些招只加进 MON.m.k，没进默认 q。
+- tv 295（差异清单第 165 批）：ec.pl = 出手时我方持有的笑点 ≥ N（残泪）；齐颂 gk；溯忆 smEnd 也清忆灵 lc2。
