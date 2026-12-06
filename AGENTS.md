@@ -319,3 +319,4 @@
 - tv 293（用户定夺 D1 / D4 / D7 / E1）：dbuf 作用范围 sc "bsu"（只普攻 / 战技 / 终结技）/ "nbsu"（除这三种）；ec.nest = 目标没有某状态；DB nsa → e.nsAs（队友触发里行动者是自己且这次是“视为追加攻击”时跳过，不占次数；aFua 的 teamFire 期间 fuaAs = as）；DB fa → e.firstAct（first 按 turnSeq 记，同一回合内可再触发）；ON293 迁移把 tv 116～132 漏开的 10 条打开。
 - tv 294（用户定夺 A5）：盾反 608 / 913 / 914 → ctr 607 穿刺，复还 1056 → 1057、新加 1398（缃叶之杪）→ 1139；MON.sk.cts = 只算单体攻击（ctrHit 里 hitEns().length === 1）。这些招只加进 MON.m.k，没进默认 q。
 - tv 295（差异清单第 165 批）：ec.pl = 出手时我方持有的笑点 ≥ N（残泪）；齐颂 gk；溯忆 smEnd 也清忆灵 lc2。
+- tv 296（差异清单第 166 批）：hitd 不带 hitK 时可用 mode atk / def（value% 属性），记录 r.xk（伤害键，默认 x 附加伤害；hxk）+ pen（× 这次打到的敌人数），dotDmgOf 按 r.xk 走 dmgCalc（会暴击）。
