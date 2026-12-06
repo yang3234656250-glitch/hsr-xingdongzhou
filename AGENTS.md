@@ -315,3 +315,4 @@
 - tv 289（差异清单第 162 批，用户定夺 A1）：energy 效果来源是光锥 / 遗器（e.eq 以 lc / r 开头）且目标是 noStdE（残梦 / 新蕊 / 追忆 / 火种…）时跳过（不加、不触发 eGet），full / zero 照旧；棺的回响 ph + phr [0, 3]。
 - tv 290（差异清单第 163 批，用户定夺 A2）：energyUsesER / energyMode：只有 mode fixed 不乘充能效率，没写方式的（含给别人的）一律按接受者的充能效率。写模板时原文“固定恢复”才用 fixed，“恢复”用 er。
 - tv 291（差异清单第 164 批，用户定夺 A3）：MON.sk[].odl = 官方 ParamList 第 2 个参数 × 100 当推条 %（19 招）；敌人卡 u.odl（勾“按官方参数推条”）时 enemyDebuff 对没自己填 dl 的招用它。默认关。
+- tv 292（用户要求）：银狼卡上的「隐藏分」设置块（swBlockHtml）删了。被追踪的银狼卡能量区 = swEnergyHtml（上限 / 开局 / 门槛 / 每次开大扣 / 达到门槛自动开大，仍写 S.sw，data-s）+ 普通「开大时机」；其余规则是卡上的普通效果行 type "swr"（SWR 表：sk 规则键，swv 数值，swt / sws 文本 / 下拉，off 开关），simulate() 开头 syncSw() 写回 S.sw，引擎照旧读 S.sw。勾 / 取消“银狼（追踪隐藏分）”、套银狼模板、迁移时用 ensureSwEff 补齐（只加缺的）。autoAt 不再用，自动开大 = 达到 gate。
