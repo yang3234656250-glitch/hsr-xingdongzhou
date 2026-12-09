@@ -339,3 +339,4 @@
 - tv 310（差异清单第 180 批）：模拟变量 inTurnU = 正在“回合中”开大（ultChecks 的 in 阶段）的回合单位；summonOn 带 dom 的忆灵首次登场时对 inTurnU extSelf（增益 +1 回合）并记 domEnd，回合里 rec.act = null（rec.domEnd）。白厄变身结束本回合。
 - tv 311（差异清单第 181 批）：drainOne 取 pendingX 时跳过 domP（白厄境界里离场）的队友，回场后再执行。
 - tv 312（差异清单第 182 批）：条件 ehl（e.eHl，condX 里先 settleDmg 再看 hitEns() 有没有 ehc/ehx ≤ X%，只在 eHpOn 时成立）；cast 效果 noe → e.noE（castAct 第 4 参数，不回能）；castAct 施放攻击型战技 / 普攻时推一条 dotRecs（sup s / b）记伤害。希儿【强化版】战技自动施放。
+- tv 313（差异清单第 183 批）：DB kls → e.killSt（kill 触发只算被消灭的敌人 killEn 身上有这个状态）；希儿 E6 敌方状态【乱蝶】+ 天赋 3 条 kill 效果的 others 副本（不带 kac）。另修 tv 312：condX 里 settleDmg 在进战时还在 TDZ，加 try。
