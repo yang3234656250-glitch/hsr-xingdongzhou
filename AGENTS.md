@@ -354,3 +354,4 @@
 - tv 325（差异清单补漏）：进战时 bangSync(20)（官方“战斗开始时及阿哈时刻结束时欢愉角色获得好活当赏”，伤害层 bangGrants 早就按 20 算，绯英能量漏了）。
 - tv 326（用户 2026-12-09 定）：绯英能量上限 480、开大 240：模板 sp 240 + x {capE 480, startE 100, eTop 1}；新辅助 eTop(u) = u.eTop ? capE : maxE，用在 bgMin "maxE"、能量百分比恢复、minMaxE（效果原文的“能量上限”）。官方 SPNeed 只有 480，没写能存两次，以后有实测再改。
 - tv 327（差异清单第 195 批）：elskill 施放者 8009/8010、目标 1511、wxActive() → 先推开拓者欢愉技标记 {elv, ghX: 2 / 阿哈 E2 3}，阿哈标记带 ghRef；elskDmgOf 对 ghX 倍率 ×(1+ghX)、consumed = 我方欢愉角色 bangerAt 最大值；ghRef 的阿哈欢愉技加 20% × 开拓者那次总伤害的真实伤害。
+- tv 328（差异清单第 196 批）：riderDmg 里 rec.jhb > 0 时绯英 XR k ult / ult2 倍率 ×(1+jhb)。
