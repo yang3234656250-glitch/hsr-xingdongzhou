@@ -334,3 +334,4 @@
 - tv 305（差异清单第 175 批）：黑天鹅 E1 eIn；单属性抗性穿透 / 降低补 tel；condX 的 ewl / ewn 对没选模板、没填弱点的敌人卡按全部是弱点。
 - tv 306（差异清单第 176 批）：知更鸟•晴歌即兴蓝调两条加 hfo，另加 t aHeal aw sm + hfo 两条（晴空乐手受到队友治疗）。
 - tv 307（差异清单第 177 批）：模板 x.ovE = [上限, 阿哈 2 魂上限]：升格（wxActive）期间 addEnergy 被 capE 截掉的部分记 u.ovA，castOther 开大返还后一次性 addEnergy(fixed)。绯英书中折花。
+- tv 308（差异清单第 178 批）：绯英欢愉技 t aha 固定 +5 能量，E1 t aha +10 / t fua +15（好活当赏同步能量）。
