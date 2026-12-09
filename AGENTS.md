@@ -335,3 +335,4 @@
 - tv 306（差异清单第 176 批）：知更鸟•晴歌即兴蓝调两条加 hfo，另加 t aHeal aw sm + hfo 两条（晴空乐手受到队友治疗）。
 - tv 307（差异清单第 177 批）：模板 x.ovE = [上限, 阿哈 2 魂上限]：升格（wxActive）期间 addEnergy 被 capE 截掉的部分记 u.ovA，castOther 开大返还后一次性 addEnergy(fixed)。绯英书中折花。
 - tv 308（差异清单第 178 批）：绯英欢愉技 t aha 固定 +5 能量，E1 t aha +10 / t fua +15（好活当赏同步能量）。
+- tv 309（差异清单第 179 批）：救世主 4 件 6 条改 t ally aw self aa 普攻 / 战技（行动后结算）；真珠感知容差说明。
