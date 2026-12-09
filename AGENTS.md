@@ -345,3 +345,4 @@
 - tv 316（差异清单第 186 批）：真珠【深度学习】= 自己身上的 chg 状态（ult +3、秘技 start +2 默认关、ally aw self aa ebasic −1、ce）；E6 抗性穿透 bk st:深度学习 + ns，跟状态走。force 两条（默认关）保留。
 - tv 317（差异清单第 187 批）：新效果类型 shdd（按护盾量的附加伤害：tg skpick 的目标身上“持有者id:shk”护盾的当前量 × v%，推 dotRecs，字段 bv = 基础值）；dotDmgOf 的 r.bv 分支 dmgCalc(…, baseOv = bv)。昔涟大地之诗：丹恒•腾荒身上 chg 状态【大地之诗附伤】3 点。
 - tv 318（差异清单第 188 批）：dmgCalc 大黑塔 s / s2 在 N ≥ 4 时 mult += (2·adj − v) × min(2, N − 3)。
+- tv 319（差异清单第 189 批）：黄泉【残梦】= 一条 t dbfAdd aw all 固定 +1（替换通用近似和千冶•刃三条特判）。
