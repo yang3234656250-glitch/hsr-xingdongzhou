@@ -336,3 +336,4 @@
 - tv 307（差异清单第 177 批）：模板 x.ovE = [上限, 阿哈 2 魂上限]：升格（wxActive）期间 addEnergy 被 capE 截掉的部分记 u.ovA，castOther 开大返还后一次性 addEnergy(fixed)。绯英书中折花。
 - tv 308（差异清单第 178 批）：绯英欢愉技 t aha 固定 +5 能量，E1 t aha +10 / t fua +15（好活当赏同步能量）。
 - tv 309（差异清单第 179 批）：救世主 4 件 6 条改 t ally aw self aa 普攻 / 战技（行动后结算）；真珠感知容差说明。
+- tv 310（差异清单第 180 批）：模拟变量 inTurnU = 正在“回合中”开大（ultChecks 的 in 阶段）的回合单位；summonOn 带 dom 的忆灵首次登场时对 inTurnU extSelf（增益 +1 回合）并记 domEnd，回合里 rec.act = null（rec.domEnd）。白厄变身结束本回合。
