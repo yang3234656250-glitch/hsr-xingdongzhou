@@ -347,3 +347,4 @@
 - tv 318（差异清单第 188 批）：dmgCalc 大黑塔 s / s2 在 N ≥ 4 时 mult += (2·adj − v) × min(2, N − 3)。
 - tv 319（差异清单第 189 批）：黄泉【残梦】= 一条 t dbfAdd aw all 固定 +1（替换通用近似和千冶•刃三条特判）。
 - tv 320（差异清单第 190 批）：bangSync 给绯英额外按“队伍里排在她前面的欢愉队友”各加 min(100, n × 0.5 / E2 0.75) 能量（瞰众乐），顺序和 bangGrants 的 allies.indexOf 一致。
+- tv 321（差异清单第 191 批）：凯歌祝捷的英豪 4 件改 t atk aw sm；新 DB 字段 an → e.atkNow：applyIn 设 atkNowF，atkAct 在 teamFire("atk") 后对 curRec（同一单位）reSnap，“攻击时”给的伤害增益这次攻击就吃。
