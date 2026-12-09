@@ -343,3 +343,4 @@
 - tv 314（差异清单第 184 批）：敌人卡 edmg（增伤 %）、角色卡 ares（抗性 %，进 PANELF 共享面板），开了敌人伤害才显示；eDmgM(敌人, 目标) 乘在 dmgTo 和 ctrHit 的伤害上。
 - tv 315（差异清单第 185 批）：模板 x.mstr（三月七（巡猎）1224）：toughHit 对 b / b2 取 skPickTarget(o, o.skN) 的【师父】，同谐 / 虚无 / 存护 / 丰饶时削韧 ×2（mUp），【师父】属性的弱点也算弱点（mEl）。
 - tv 316（差异清单第 186 批）：真珠【深度学习】= 自己身上的 chg 状态（ult +3、秘技 start +2 默认关、ally aw self aa ebasic −1、ce）；E6 抗性穿透 bk st:深度学习 + ns，跟状态走。force 两条（默认关）保留。
+- tv 317（差异清单第 187 批）：新效果类型 shdd（按护盾量的附加伤害：tg skpick 的目标身上“持有者id:shk”护盾的当前量 × v%，推 dotRecs，字段 bv = 基础值）；dotDmgOf 的 r.bv 分支 dmgCalc(…, baseOv = bv)。昔涟大地之诗：丹恒•腾荒身上 chg 状态【大地之诗附伤】3 点。
