@@ -350,3 +350,4 @@
 - tv 321（差异清单第 191 批）：凯歌祝捷的英豪 4 件改 t atk aw sm；新 DB 字段 an → e.atkNow：applyIn 设 atkNowF，atkAct 在 teamFire("atk") 后对 curRec（同一单位）reSnap，“攻击时”给的伤害增益这次攻击就吃。
 - tv 322（差异清单第 192 批）：sim jhAcc(u, n, why)：绯英（1505）升格期间累计绝活共赏 u.jhTot，跨 480 整数倍置 u.jhRdy；castOther 开大时 ultMarks.jhb = 0.75（星神★阿哈 2 魂 1.5）；ultDmgOf 把 v / adj / rnd × (1 + jhb)。
 - tv 323（差异清单第 193 批）：sim 新环节 队友好活当赏 bgH[uid] = [{amt, n}]（bgAdd / bgTurn / bgXfer，只在队伍有绯英时记；来源同 bangGrants：进战 20、阿哈时刻结束、type bg、8009/8010 战技 20（bgArm +2）和终结技目标 10（E1 bgSkN）、额外回合 q.jh 回合结束即失效；n = 3，爻光 / 砂金•戏浪 4，真珠不记）；正常回合开始 bgTurn 到期 → 绯英开不败 min(100, amt × 0.5 / E2 1) 能量。银狼 2 魂延长没跟进。
+- tv 324（差异清单第 194 批）：开战削韧新环节：S.dg.oAtk（伤害设置“主动攻击进入战斗”，开怪角色 = openerId 或第 1 个角色，属性弱点的敌人各削 10 点 = 30 内部单位）；openPh 期间 tfix 也累计 en.oCut；开始阶段结束后大丽花秘技（说明开头“秘技心，是最好的坟茔”开着）对已破韧敌人推 1 次 60% 超击破 dotRecs。
