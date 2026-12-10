@@ -355,3 +355,4 @@
 - tv 326（用户 2026-12-09 定）：绯英能量上限 480、开大 240：模板 sp 240 + x {capE 480, startE 100, eTop 1}；新辅助 eTop(u) = u.eTop ? capE : maxE，用在 bgMin "maxE"、能量百分比恢复、minMaxE（效果原文的“能量上限”）。官方 SPNeed 只有 480，没写能存两次，以后有实测再改。
 - tv 327（差异清单第 195 批）：elskill 施放者 8009/8010、目标 1511、wxActive() → 先推开拓者欢愉技标记 {elv, ghX: 2 / 阿哈 E2 3}，阿哈标记带 ghRef；elskDmgOf 对 ghX 倍率 ×(1+ghX)、consumed = 我方欢愉角色 bangerAt 最大值；ghRef 的阿哈欢愉技加 20% × 开拓者那次总伤害的真实伤害。
 - tv 328（差异清单第 196 批）：riderDmg 里 rec.jhb > 0 时绯英 XR k ult / ult2 倍率 ×(1+jhb)。
+- tv 329（tools/fix329.py，差异清单第 197 批）：spd 新字段 DB `nsg` → `spNg`（加速“该效果无法叠加”：增益记 `b.ng` = bk，spdOf 里同一组同一 mode 只取数值最大的一条，各施放者的增益键仍各自分开、各自移除；和 gk（共用一个键）不同，永恒之地翁法罗斯）；效果条件 DB `pjt` → `trlCo`（applyIn 里 mel 之后：装备者（召唤物按主人）是开拓同行角色、队里另有一名开拓同行角色才生效，名单 = SUPCJ + SUPJP + "1510"，坠星启航地）。“首次达到 X 时”的写法：同一 bk、d 0，在 start / turn / ult|aha 各放一条带门槛条件的，不满足时 return 不移除 = 达到后保留（零号关卡朋克洛德）。千星荟萃之城 ew any + gk、bk r326。
