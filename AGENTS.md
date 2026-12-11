@@ -362,3 +362,4 @@
 - tv 331（差异清单第 199 批）：snapOf 对非忆灵召唤物（sm 不是 mem）也按 主人 dbSnap + 召唤物独有的（同键去重），doFua 追击标记对这类召唤物用 snapOf；dbSnap 第 3 参数 noT = 不带 TEAM0（合并快照时召唤物那份以前又带一遍全队增益）。
 - tv 332（差异清单第 200 批）：伤害条件 ec.mhp（装备者 hpNow ≥N）、ec.matB（战斗中攻击力 = statVal atk + atkB × atkP% + atkF，ecAtkG 防递归）、ec.pty [多 1 名 %, 少 1 名 %, 多最多层, 少最多层]（出手时数在场我方目标：kind ally、不 gone、不算倒计时 sm.cd 和界外 ow，v 写 1）；新队友触发 aSmOn（summonOn 首次登场、不是倒计时时 teamFire，事件对象 = 召唤物）。319 / 321 / 322 / 323 按原文。
 - tv 333（差异清单第 201 批）：新目标 dlp（dlPart(src)：src.dlP 还在就用；第一次 = openerId(U)（或勾了主动攻击进入战斗时的第 1 个角色），否则 beOf 最高的其他角色；fatalOf 倒下时清掉 dlP 重选并对大丽花 start 里 target dlp 的效果重放）。大丽花【共舞者】两条 $ally → dlp。
+- tv 334（差异清单第 202 批）：渊思寂虑的巨树 2 件 hbup t start + ms → mode over（ovS spd、ovT 门槛 − 0.001、ovP / ovC 0.001 = 达到门槛就给满额），治疗时按当时速度；“速度门槛的治疗加成”以后都这样写。
