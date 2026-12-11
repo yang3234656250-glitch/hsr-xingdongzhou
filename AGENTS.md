@@ -364,3 +364,4 @@
 - tv 333（差异清单第 201 批）：新目标 dlp（dlPart(src)：src.dlP 还在就用；第一次 = openerId(U)（或勾了主动攻击进入战斗时的第 1 个角色），否则 beOf 最高的其他角色；fatalOf 倒下时清掉 dlP 重选并对大丽花 start 里 target dlp 的效果重放）。大丽花【共舞者】两条 $ally → dlp。
 - tv 334（差异清单第 202 批）：渊思寂虑的巨树 2 件 hbup t start + ms → mode over（ovS spd、ovT 门槛 − 0.001、ovP / ovC 0.001 = 达到门槛就给满额），治疗时按当时速度；“速度门槛的治疗加成”以后都这样写。
 - tv 335（差异清单第 203 批）：settleDmg 的 go 里 spill(z0, amt)：随机单体（rnd）和弹射（tg 0）的伤害先打 z0 到 0，剩下的均分给其他在场敌人（最多 6 轮，有 phs 的照收）；tw 分支里主目标那份按 rnd / (v + rnd)（弹射全部）拆出来走 spill。
+- tv 336（用户 2026-12-11 定）：drainOne 普通额外回合（不含银狼无敌玩家）actOf 之后也按 supOv["x"+xn] ?? supAll 用助战技（同正常回合：扣次数、supCast、rec.act = null、supTurn，不回能）；界面每次行动的“助”在额外回合也显示（只排除 a.ult）。
