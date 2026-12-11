@@ -729,6 +729,7 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
 </style>
 
 <!-- 校对记录（每日任务按此挑选最久未校对的项目）
+2026-12-11：tv 337（tools/fix337.py）。ENo / mainEn：主目标可选（S.dg.mt，默认中间），相邻 = 左右两边。
 2026-12-11：tv 336（tools/fix336.py）。额外回合也能用助战技（用户定）。
 2026-12-11（差异清单第 203 批）：tv 335（tools/fix335.py）。settleDmg 弹射 / 随机单体溢出转移 spill。
 2026-12-11（差异清单第 202 批）：tv 334（tools/fix334.py）。320 hbup over 按治疗时速度。
@@ -1326,6 +1327,7 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
         <details id="changelog">
           <summary>更新日志</summary>
           <ul class="hint" style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+<li><b>2026-12-11：tv 337（tools/fix337.py）</b>。<b>按用户定的规则</b>：扩散的“相邻”= 主目标左右两边的敌人（按敌人卡顺序，在场的）；主目标可以在「伤害设置」里选“第 N 个敌人”，不填 = 在场敌人的中间那个（偶数个取左边那个），选中的被消灭后换成离它最近的在场敌人。以前一律是“主目标 = 第一个敌人卡、相邻 = 第 2、3 个”。单体技能、敌方单体效果（减速、缺陷、只对主目标的条件）、削韧、敌人扣血、多目标伤害加权都按新的主目标。<b>对已有配置</b>：3 个以上敌人时主目标从第一个变成中间那个——针对主目标的减益、弱点、韧性、开了扣血时谁先被打死都会变；1～2 个敌人时主目标不变（2 个时仍是第一个）。</li>
 <li><b>2026-12-11：tv 336（tools/fix336.py）</b>。<b>按用户定的规则</b>：姬子•启行的【助战技】在额外回合里也能用（以前只在正常回合）。卡片“有次数时都用助战技”对额外回合同样生效，“每次行动”里额外回合旁边也有“助”可以单独勾；用了的额外回合消耗掉（不普攻 / 战技、不回能），和正常回合一样。<b>对已有配置</b>：勾了“有次数时都用”的角色，额外回合也会用助战技（次数用得更快）。</li>
 <li><b>2026-12-11（差异清单第 203 批）：tv 335（tools/fix335.py）</b>。开了“我方伤害扣敌人生命值”时，一次攻击里的弹射 / 随机单体段：主目标被打死后，剩下的伤害转给还在场的其他敌人（均分，打死了再往下转）；以前整次攻击一口气扣在主目标上，主目标中途被消灭后剩下的段就打空了。指定单体的段在目标消灭后仍然浪费（游戏里也是），群攻每个敌人各算各的不变。<b>对已有配置</b>：只影响开了扣敌人生命值的方案：有弹射 / 随机单体伤害的角色打多个敌人时，敌人会更早被消灭；没开扣血时完全不变。</li>
 <li><b>2026-12-11（差异清单第 202 批）：tv 334（tools/fix334.py）</b>。渊思寂虑的巨树 2 件“速度 ≥135 / ≥180 时治疗量提高 12% / 再 8%”改成每次治疗时按当时的速度判断（以前只在战斗开始时判断一次，风堇这类战斗中加速很多的角色之后跨过门槛也不算）。仍默认关（面板的治疗加成里可能已经算进去）。<b>对已有配置</b>：打开了这两条的卡，治疗量会随速度变化。</li>
@@ -1808,6 +1810,7 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
                   <label for="dg-res" title="非弱点属性的抗性。敌人模板有官方抗性数据、和 20% 不同的属性按官方（敌人卡上写着），其余按这里">抗性 % <input type="number" id="dg-res" min="-100" max="100" step="1" data-dg="res"></label>
                   <label for="dg-weak" title="打中弱点时抗性按 0 算（大多数怪）；勾掉就用上面的抗性"><input type="checkbox" id="dg-weak" data-dg="weak"> 命中弱点</label>
                   <label for="dg-vuln">易伤 % <input type="number" id="dg-vuln" min="0" step="1" data-dg="vuln"></label>
+                  <label for="dg-mt" title="单体 / 扩散技能打哪个敌人：按敌人卡顺序第 N 个（空 = 在场敌人的中间那个）；扩散的相邻 = 它左右两边。选中的被消灭后换成离它最近的在场敌人">主目标：第 <input type="number" id="dg-mt" min="1" step="1" data-dg="mt" placeholder="中间" style="width:4em"> 个敌人</label>
                   <label for="dg-def">减防 % <input type="number" id="dg-def" min="0" max="100" step="1" data-dg="defR"></label>
                   <label for="dg-pen">抗性穿透 % <input type="number" id="dg-pen" min="0" step="1" data-dg="pen"></label>
                   <label for="dg-broken" title="韧性条没破时伤害 ×0.9；破了勾上。敌人有韧性条（套了模板）时按模拟里的实际状态，不看这里"><input type="checkbox" id="dg-broken" data-dg="broken"> 已击破</label>
@@ -2053,6 +2056,9 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
   // 回能 effects: "er" scales with the target's 充能效率, "fixed" does not; older effects without a choice scale only on self
   const energyUsesER = (eff, onSelf) => eff.mode === "fixed" ? false : true;   // 用户定（tv 290）：非“固定恢复”的能量都乘接受者的充能效率
   const energyMode = e => e.mode === "er" || e.mode === "fixed" || e.mode === "full" ? e.mode : "er";   // 能量恢复：只有 mode fixed 不乘充能效率，没写方式的一律按接受者的充能效率（tv 290）
+  // tv 337：主目标可选 / 相邻按左右两边（用户定）（tools/fix337.py）
+  const TPLFIX337 = {};
+  function fixTpl337(s) { const keep = S; S = s; try { fixTpl(s, TPLFIX337); } finally { S = keep; } }
   // tv 336：姬子•启行额外回合可用助战技（用户定）（tools/fix336.py）
   const TPLFIX336 = {};
   function fixTpl336(s) { const keep = S; S = s; try { fixTpl(s, TPLFIX336); } finally { S = keep; } }
@@ -2672,6 +2678,13 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (o && o !== u && !o.sm) { const s0 = spdOf(o) * num(u.sm.ratio) / 100; return Math.max(1, s0 * (1 + pct / 100) + flat); }
       return Math.max(1, num(u.spd, 100) + num(u.base, 100) * pct / 100 + flat);
     };
+    const ENo = () => {   // 在场敌人：[主目标, 左右相邻, 其余按离主目标的远近]，.na = 相邻个数（tv 337，用户定）
+      const A = U.filter(z => z.kind === "enemy" && !z.gone); if (A.length <= 1) { A.na = 0; return A; }
+      const E = U.filter(z => z.kind === "enemy"), mt = Math.round(num(S.dg && S.dg.mt)), want = mt >= 1 && mt <= E.length ? E[mt - 1] : A[Math.floor((A.length - 1) / 2)];
+      let m = want; if (!m || m.gone) { const wi = E.indexOf(want); m = A.reduce((b, z) => Math.abs(E.indexOf(z) - wi) < Math.abs(E.indexOf(b) - wi) ? z : b, A[0]); }
+      const mi = A.indexOf(m), nb = [A[mi - 1], A[mi + 1]].filter(Boolean), rest = A.filter(z => z !== m && !nb.includes(z)).sort((a, b) => Math.abs(A.indexOf(a) - mi) - Math.abs(A.indexOf(b) - mi));
+      const o = [m, ...nb, ...rest]; o.na = nb.length; return o; };
+    const mainEn = () => ENo()[0];
     const dlPart = src => {   // 大丽花另一位【共舞者】：开战时 = 开怪的队友，没有 / 之后重选 = 击破特攻最高的队友（tv 333）
       if (!src) return null; const cur = src.dlP ? byId[src.dlP] : null; if (cur && !cur.gone) return cur;
       const C = U.filter(z => z.kind === "ally" && !z.sm && !z.gone && z !== src); if (!C.length) return null;
@@ -2699,7 +2712,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         if (target === "hp30") return L.filter(x => x[1] <= 0.3 + 1e-9).map(x => x[0]);   // 当前生命值 ≤30% 的每个我方目标（娜塔莎 E2）
         L.sort((a, b) => a[1] - b[1]); return L.length ? [L[0][0]] : [];
       }
-      if (target === "erest") return U.filter(u => u.kind === "enemy" && !u.gone).slice(1);   // 除第一个敌人外的敌人（老主顾以外，tv 262）
+      if (target === "erest") return ENo().slice(1);   // 除第一个敌人外的敌人（老主顾以外，tv 262）
       if (target === "spath") { const L0 = U.filter(u => u.kind === "ally" && !u.sm && !u.gone), pa = u => (tplOf(u) || {}).path; return L0.filter(u => pa(u) && L0.some(z => z !== u && pa(z) === pa(u))); }   // 和另一名角色命途相同的角色（芳华待灼，tv 253）
       if (target === "nxt") { let b = null, bt = Infinity; for (const u of U) { if (u === src || u.kind !== "ally" || u.gone || isCd(u) || isOut(u) || (u.sm && u.sm.noTurn) || !(spdOf(u) > 0)) continue; const tt = num(u.dist) / spdOf(u); if (tt < bt - 1e-9) { bt = tt; b = u; } } return b ? [b] : []; }   // 下一个行动的我方其他目标（但战斗还未结束，tv 252）
       if (target === "ehit") return hitEns();   // 这次攻击击中的敌人（按削韧表推断；没有数据时按敌方全体）
@@ -2721,9 +2734,9 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (target === "pend") return src && src.pendNow ? src.pendNow.map(id => byId[id]).filter(u => u && !u.gone && !isCd(u) && !isOut(u)) : [];   // 记下的目标（小伊卡：这段时间里生命值降低过的）
       if (target === "exevt") return U.filter(u => u.kind === "ally" && !isCd(u) && !isOut(u) && u !== evTarget);                             // 除事件对象外的我方全体（罗刹结界“除攻击者外”）
       if (target === "enemies") return U.filter(u => u.kind === "enemy" && !u.gone);
-      if (target === "efirst") { const e = U.find(u => u.kind === "enemy" && !u.gone); return e ? [e] : []; }
+      if (target === "efirst") { const e = mainEn(); return e ? [e] : []; }
       if (target === "wken") return wkEn ? [wkEn] : [];   // 刚被添加弱点的敌人（wkAdd 触发里用）
-      if (target === "eadj") return U.filter(u => u.kind === "enemy" && !u.gone).slice(1, 3);   // 相邻目标：第 2、3 个敌人卡   // 敌方单体：第一个敌人卡（丹恒战技减速、银狼缺陷）
+      if (target === "eadj") { const o = ENo(); return o.slice(1, 1 + o.na); }   // 相邻目标：主目标左右两边（tv 337）   // 敌方单体：第一个敌人卡（丹恒战技减速、银狼缺陷）
       return byId[target] ? [byId[target]] : [];
     };
     const actions = [], marks = [];
@@ -3088,7 +3101,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         if (eff.turnSkip && src && hasSt(src, eff.turnSkip) && num(eff.stAdd) < 0) continue;   // 艾丝妲 E2：有「蓄能不减」时这次不减
         const old = tg.buffs.find(b => b.key === kk); let n = lim > 0 ? Math.min(lim, (old ? old.n || 1 : 0) + (Math.round(num(eff.stAdd, 1) + (eff.e6n && src && num(src.eid) >= 6 ? 1 : 0)) || 1)) : 1;   // stAdd：每次触发叠几层（真理医生归纳）
         if (eff.stGain) n = Math.min(lim > 0 ? lim : 99, (old ? old.n || 1 : 0) + Math.max(0, Math.round(num(cntGain))));   // 叠的层数 = 这次计数增加的点数（Saber 星之冠冕，tv 266）
-        if (eff.stNeg) { const en0 = U.find(z => z.kind === "enemy" && !z.gone); n = Math.min(lim > 0 ? lim : 99, negOf(en0)); }   // 层数 = 主目标的负面效果个数（真理医生归纳，tv 255）
+        if (eff.stNeg) { const en0 = mainEn(); n = Math.min(lim > 0 ? lim : 99, negOf(en0)); }   // 层数 = 主目标的负面效果个数（真理医生归纳，tv 255）
         tg.buffs = tg.buffs.filter(b => b.key !== kk);
         if (Array.isArray(eff.stMod)) {   // 每 m 层消耗掉，最后加的 k 层不算（不死途强化追击）；消耗的组数记到最近一次追加攻击上，2 魂返还
           const o = old ? old.n || 1 : 0, k = num(eff.stMod[1]), m = Math.max(1, num(eff.stMod[0])); n = o <= k ? o : ((o - k) % m) + k;
@@ -3188,13 +3201,13 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const dbSnap = (u, en, noT) => !u || !u.buffs ? [] : u.buffs.filter(b => b.kind === "d" && !(b.ul === 0 && b.ulAt !== actSeq) && !(b.shK && TEAM0.buffs.some(x => x.key === b.shK))).map(b => { const f = b.ec ? ecF(b, u, en) : 1; return f > 0 ? ((a0, oo) => oo ? Object.assign(a0, { oo }) : a0)(b.tEl ? [b.st, b.sc, dbV(b) * f, b.tEl] : [b.st, b.sc, dbV(b) * f], b.oo ? b.src : null) : null; }).filter(Boolean)
       .concat(u.kind === "ally" && !noT ? TEAM0.buffs.filter(b => (b.who === "all" || (b.who === "mem" && u.sm && u.sm.mem)) && (!b.path || (tplOf(ownerOf(u) || u) || {}).path === b.path && !u.sm)).map(b => { const f = b.ec ? ecF(b, u, en) : 1; return f > 0 ? ((a0, oo) => oo ? Object.assign(a0, { oo }) : a0)(b.tEl ? [b.st, b.sc, dbV(b) * f, b.tEl] : [b.st, b.sc, dbV(b) * f], b.oo ? b.src : null) : null; }).filter(Boolean) : []);   // 全队增益也按持有者检查条件（tEl 一起带上）
     const edbSnap = en => {   // 敌方减益：按指定的敌人，没指定按主目标（第一个还在的敌人）；没放敌人卡按虚拟的“敌人”
-      const z = en && en.kind === "enemy" ? en : U.find(u => u.kind === "enemy" && !u.gone);
+      const z = en && en.kind === "enemy" ? en : mainEn();
       return z ? dbSnap(z) : dbSnap(EV0);
     };
     const edbAll = () => {   // 每个敌人的减益和击破状态（多目标伤害按每个敌人算）
-      const ens = U.filter(u => u.kind === "enemy" && !u.gone); if (!ens.length) return undefined;
+      const ens = ENo(); if (!ens.length) return undefined;
       const wkOf = z => { const m = monOf(z); if (!m || !m.w) return null; return String(m.w) + (z.wk || []).filter(q => !q.st || (byId[q.own] && hasSt(byId[q.own], q.st))).map(q => q.el === "all" ? "物火冰雷风量虚" : String(q.el)).join(""); };   // 弱点属性（没资料 = null）
-      return { ord: ens.map(z => z.id), fz: Object.fromEntries(ens.map(z => [z.id, !!z.frozen])), m: Object.fromEntries(ens.map(z => [z.id, dbSnap(z)])), bk: Object.fromEntries(ens.map(z => [z.id, toughMax(z) > 0 ? !!z.broken : null])), w: Object.fromEntries(ens.map(z => [z.id, wkOf(z)])), w0: Object.fromEntries(ens.map(z => [z.id, (m => m && m.w ? String(m.w) : null)(monOf(z))])), rs: Object.fromEntries(ens.map(z => [z.id, (m => m && m.rs ? m.rs : null)(monOf(z))])), hp: Object.fromEntries(ens.map(z => [z.id, z.ehx > 0 ? Math.max(0, num(z.ehc)) / z.ehx * 100 : null])), uh: Object.fromEntries(U.filter(z => z.kind === "ally" && !z.sm).map(z => [z.id, hpPct(z)])), dot: Object.fromEntries(ens.map(z => [z.id, (z.dots || []).filter(d => !d.gone).map(d => d.k)])), slow: Object.fromEntries(ens.map(z => [z.id, (z.buffs || []).some(b => !b.kind && num(b.v) < 0)])), ng: Object.fromEntries(ens.map(z => [z.id, negOf(z)])), st: Object.fromEntries(ens.map(z => [z.id, Object.keys(z.st || {}).filter(k => z.st[k])])) };   // slow：这个敌人是否处于减速   // dot：每个敌人身上挂着的持续伤害种类（额外伤害按它判断）   // hp：敌人当前生命值 %（没模拟敌人掉血时 null）；uh：我方角色当前生命值 %
+      return { na: ens.na, ord: ens.map(z => z.id), fz: Object.fromEntries(ens.map(z => [z.id, !!z.frozen])), m: Object.fromEntries(ens.map(z => [z.id, dbSnap(z)])), bk: Object.fromEntries(ens.map(z => [z.id, toughMax(z) > 0 ? !!z.broken : null])), w: Object.fromEntries(ens.map(z => [z.id, wkOf(z)])), w0: Object.fromEntries(ens.map(z => [z.id, (m => m && m.w ? String(m.w) : null)(monOf(z))])), rs: Object.fromEntries(ens.map(z => [z.id, (m => m && m.rs ? m.rs : null)(monOf(z))])), hp: Object.fromEntries(ens.map(z => [z.id, z.ehx > 0 ? Math.max(0, num(z.ehc)) / z.ehx * 100 : null])), uh: Object.fromEntries(U.filter(z => z.kind === "ally" && !z.sm).map(z => [z.id, hpPct(z)])), dot: Object.fromEntries(ens.map(z => [z.id, (z.dots || []).filter(d => !d.gone).map(d => d.k)])), slow: Object.fromEntries(ens.map(z => [z.id, (z.buffs || []).some(b => !b.kind && num(b.v) < 0)])), ng: Object.fromEntries(ens.map(z => [z.id, negOf(z)])), st: Object.fromEntries(ens.map(z => [z.id, Object.keys(z.st || {}).filter(k => z.st[k])])) };   // slow：这个敌人是否处于减速   // dot：每个敌人身上挂着的持续伤害种类（额外伤害按它判断）   // hp：敌人当前生命值 %（没模拟敌人掉血时 null）；uh：我方角色当前生命值 %
     };
     const healTxt = (eff, a) => a != null ? "+" + Math.round(a)
       : eff.mode === "lost" ? `回复已损失生命值的 ${num(eff.value)}%` : `+${num(eff.value)}% ${HEALSTAT[eff.mode] || ""}${num(eff.flat) ? "+" + num(eff.flat) : ""}（没有属性数值）`;
@@ -3320,7 +3333,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (eff.uPk && !H.effects.some(e => !e.off && !e.eq && (e.trigger === "ult" || e.or === "ult") && !["self", "enemies", "efirst", "eadj", "ehit", "wken", "evt"].includes(String(e.target)))) return false;   // 终结技有我方目标（不算光锥 / 遗器自己的效果，tv 197）
       if (eff.eBrA && !U.some(x => x.kind === "enemy" && !x.gone && toughMax(x) > 0 && x.broken)) return false;   // 场上有处于弱点击破状态的敌人（素裳破敌，tv 157）
       if (eff.hitMin && hitEns().length < num(eff.hitMin)) return false;
-      if (eff.hitFirst) { const e0 = U.find(z => z.kind === "enemy" && !z.gone); if (e0 && !hitEns().includes(e0)) return false; }   // 击中了第一个敌人（智者的短见，tv 281）   // tv 253
+      if (eff.hitFirst) { const e0 = mainEn(); if (e0 && !hitEns().includes(e0)) return false; }   // 击中了第一个敌人（智者的短见，tv 281）   // tv 253
       if (eff.eDef && !hitEns().some(z => (z.buffs || []).some(b => b.kind === "d" && b.st === "defRed" && num(b.v) > 0))) return false;   // 击中的敌人有防御力降低（tv 250）
       if (!eff.eWl && !eff.eDk && !eff.eBr && !eff.negMin && !eff.slowMin) return true;
       const ens = U.filter(x => x.kind === "enemy" && !x.gone), en = ens[0]; if (!en) return false;
@@ -3459,7 +3472,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         const pk = byId[skPickTarget(o, Math.max(1, num(o.skN)), U)]; if (!pk || pk.gone) return;
         const k0 = o.id + ":" + (eff.shk || ""), sv = Object.entries(pk.shd || {}).reduce((p, [k, s]) => (k === k0 || !eff.shk) && s && num(s.left) > 0 ? p + num(s.v) : p, 0);
         if (!(sv > 0)) return;
-        const e0 = U.find(z => z.kind === "enemy" && !z.gone);
+        const e0 = mainEn();
         const r = { t, uid: o.id, en: e0 ? e0.id : null, k: "大地之诗附加伤害", bv: sv * num(val) / 100, db: dbSnap(o), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() }; dotRecs.push(r);
         addLog(`${o.name}「${r.k}」：【同袍】${pk.name} 护盾量 ${Math.round(sv)} × ${num(val)}%`, false, srcColor, o.id); log[log.length - 1].dd = [r];
         return;
@@ -3467,13 +3480,13 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (eff.type === "hitd") {   // 直接造成一次伤害（秘技进战伤害）：记录按伤害表的键算
         const o = src ? ownerOf(src) : null; if (!o) return;
         if (!eff.hitK && (eff.mode === "atk" || eff.mode === "def") && num(val) > 0) {   // 按装备者攻击力 / 防御力的 value% 造成一次伤害（光锥附加伤害，tv 296）
-          const hs = hitEns(), e0 = hs[0] || U.find(z => z.kind === "enemy" && !z.gone), n = eff.perEn ? Math.max(1, hs.length) : 1;
+          const hs = hitEns(), e0 = hs[0] || mainEn(), n = eff.perEn ? Math.max(1, hs.length) : 1;
           const r = { t, uid: o.id, en: e0 ? e0.id : null, k: healLabel(eff) === "治疗" ? "附加伤害" : healLabel(eff), mult: num(val) / 100 * n, stat: eff.mode, xk: eff.hxk || "x", db: dbSnap(o, e0), edb: edbSnap(e0), seq: seq++, ebk: ebkNow() }; dotRecs.push(r);
           addLog(`${o.name}「${r.k}」造成伤害${n > 1 ? `（${n} 个敌人）` : ""}`, false, srcColor, o.id); log[log.length - 1].dd = [r];
           return;
         }
         if (!eff.hitK) return;
-        const e0 = U.find(z => z.kind === "enemy" && !z.gone);
+        const e0 = mainEn();
         const r = { t, uid: o.id, en: e0 ? e0.id : null, k: healLabel(eff) === "治疗" ? "直接伤害" : healLabel(eff), sup: eff.hitK, db: dbSnap(o), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow(), ...(eff.cr100 ? { cr100: 1 } : {}) }; dotRecs.push(r);
         addLog(`${o.name}「${r.k}」造成伤害`, false, srcColor, o.id); log[log.length - 1].dd = [r];
         return;
@@ -3664,7 +3677,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         if (eff.type === "brkd") {   // 造成一次击破伤害（v% 的击破伤害；默认只打已破韧的目标）
           const own = src ? (ownerOf(src) || src) : null; if (!own || tg.kind !== "enemy" || !brkOn) continue;
           const mx = toughMax(tg); if (!(mx > 0) || (!eff.noBk && !tg.broken)) continue;
-          if (eff.mainBk) { const e0 = U.find(z => z.kind === "enemy" && !z.gone); if (!e0 || !e0.broken) continue; }   // 主目标破韧了才打（波提欧 E6 的相邻目标）
+          if (eff.mainBk) { const e0 = mainEn(); if (!e0 || !e0.broken) continue; }   // 主目标破韧了才打（波提欧 E6 的相邻目标）
           const vv = (Array.isArray(eff.vcn) ? num(eff.vcn[Math.min(eff.vcn.length, Math.round(num(own.cnt))) - 1]) : v) + num(eff.vpc) * Math.round(num(own.cnt)); if (!(vv > 0)) continue;
           const wl = ELW[(tplOf(own) || {}).elem] || "物", mxe = num(eff.tcap) > 0 ? Math.min(mx, num(eff.tcap)) : mx;
           const r = { t, uid: own.id, en: tg.id, k: "击破伤害", mult: BRKM[wl] * (0.5 + mxe / 120) * vv / 100, stat: "brk", why: "brkd", db: dbSnap(own, tg), edb: edbSnap(tg), defIg: 0, seq: seq++, ebk: !!tg.broken }; dotRecs.push(r);
@@ -3724,7 +3737,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
           if (eff.mode !== "zero" && tg.kind === "ally" && src && src !== tg && (ownerOf(src) || src) !== tg && noStdE(tg)) { healFor(tg, "eGet"); continue; }   // 火种 / 新蕊 / 追忆 / 残梦这类不是能量：队友给的能量不加数值，触发“受到队友提供的能量恢复时”（白厄身承炎炬万千 +1 火种，tv 154）
           curWhy = `${src && src !== tg ? src.name + "：" : ""}${eff.note || "回能效果"}`;
           const e0 = tg.e;
-          if (eff.mode === "neg") { const E = evTarget && evTarget.kind === "enemy" ? evTarget : U.find(z => z.kind === "enemy" && !z.gone); const n = E ? Math.min(Math.round(num(eff.stCap, 5)), negOf(E)) : 0; if (n > 0 && hasEnergy(tg)) { curWhy = `${src && src !== tg ? src.name + "：" : ""}${eff.note || "回能效果"}`; addEnergy(tg, v * n, false); } continue; }   // 按目标身上的负面效果数回能（银狼 E1）
+          if (eff.mode === "neg") { const E = evTarget && evTarget.kind === "enemy" ? evTarget : mainEn(); const n = E ? Math.min(Math.round(num(eff.stCap, 5)), negOf(E)) : 0; if (n > 0 && hasEnergy(tg)) { curWhy = `${src && src !== tg ? src.name + "：" : ""}${eff.note || "回能效果"}`; addEnergy(tg, v * n, false); } continue; }   // 按目标身上的负面效果数回能（银狼 E1）
           if (eff.mode === "evp") { const E = evTarget && evTarget.kind === "ally" ? (ownerOf(evTarget) || evTarget) : null; if (E && hasEnergy(E) && !noStdE(E) && hasEnergy(tg)) addEnergy(tg, num(eCfg(E).ultCost, eCfg(E).maxE) * v / 100, false); continue; }   // 固定恢复事件对象这次开大消耗能量的 X%（吉尔伽美什史诗的源头）
           if (eff.mode === "maxp") {
             if (eff.nwk && !(brkOn && src && U.some(z => z.kind === "enemy" && !z.gone && (newWk(z, ownerOf(src) || src) || (evTarget && evTarget.kind === "ally" && newWk(z, evTarget)))))) continue;   // 施放者添加过原本没有的弱点才生效（大丽花弃旧恋新）
@@ -3865,12 +3878,12 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         return g === (k === "s" ? "skpick" : "ultpick") || g === (k === "s" ? "skpickm" : "ultpickm") || g.startsWith("withm:") || !!(z && z !== H && z.kind === "ally" && !z.sm); }); };
     let actSeq = 0, atkCtx = null;   // atkCtx：当前出手的我方单位和动作键（ehit 目标用）
     const hitEns = () => {
-      const ens = U.filter(z => z.kind === "enemy" && !z.gone); if (!ens.length || !atkCtx || !atkCtx.u) return ens;
+      const ens = ENo(); if (!ens.length || !atkCtx || !atkCtx.u) return ens;
       const who = atkCtx.u, o = ownerOf(who) || who, T0 = o.kind === "ally" ? tplOf(o) : null; let key = who.sm ? "m" : atkCtx.k;
       if ((key === "s" || key === "u") && T0 && !who.sm) { try { const f = (key === "s" ? S2ST : U2ST)[String(T0.id)]; if (f && f({ sts: curRec && curRec.uid === o.id && Array.isArray(curRec.sts) ? curRec.sts : o.st ? Object.keys(o.st).filter(k => o.st[k]) : [], mIn: U.some(x => x.sm && x.sm.owner === o.id && x.sm.mem && !x.gone) })) key += "2"; } catch (e) {} }
       if (curRec && curRec.xk && curRec.uid === o.id && !who.sm && (TGH[T0.id] || {})[curRec.xk]) key = curRec.xk;
       const tb = T0 && key ? (TGH[T0.id] || {})[key] : null; if (!tb) return ens;
-      return ens.filter((z, i) => i === 0 ? num(tb[0]) > 0 || num(tb[1]) > 0 : num(tb[1]) > 0 || (i <= 2 && num(tb[2]) > 0));   // [主目标, 全体, 相邻]；相邻 = 第 2、3 个敌人
+      return ens.filter((z, i) => i === 0 ? num(tb[0]) > 0 || num(tb[1]) > 0 : num(tb[1]) > 0 || (i <= ens.na && num(tb[2]) > 0));   // [主目标, 全体, 相邻]；相邻 = 主目标左右两边（tv 337）
     };   // 行动类事件计数：nx 增益只被之后的攻击用掉
     const nxUse = (who, k) => { if (who && who.buffs) for (const b of who.buffs) if (b.ul > 0 && b.at < actSeq && --b.ul === 0) b.ulAt = actSeq;   // 有次数的增益：每施放 1 次攻击 −1
       if (who && who.buffs && who.buffs.some(b => b.nx)) who.buffs = who.buffs.filter(b => !(b.nx && b.at < actSeq && (b.nx === "a" || [].concat(b.nx).includes(k)))); };
@@ -3985,7 +3998,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (!u || !u.sm || u.gone) return;
       if (u.kz) kzEnd(u);   // 变身结束：没来得及反击的【弑魂之炽】直接没了
       { const fk = (smDef(u) || {}).fin, o0 = byId[u.sm.owner];   // 离场时直接造成一次伤害（白厄最后一击：变身结束 = 最后一击，按这时的增益），之后算一次施放攻击
-        if (fk && o0) { const e0 = U.find(z => z.kind === "enemy" && !z.gone);
+        if (fk && o0) { const e0 = mainEn();
           const r = { t, uid: o0.id, en: e0 ? e0.id : null, k: "最后一击", sup: String(fk), db: dbSnap(o0), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() };
           if (num(u.lsCutF) > 0) r.lsCut = num(u.lsCutF); delete u.lsCutF; dotRecs.push(r);
           addLog(`${o0.name}「最后一击」造成伤害${r.lsCut ? `（倍率 −${Math.round(r.lsCut * 1000) / 10}%）` : ""}`, false, o0.color, o0.id); log[log.length - 1].dd = [r];
@@ -4185,15 +4198,15 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const jdSort = () => { const ens = U.filter(z => z.kind === "enemy" && !z.gone), v = ens.map(z => num(z.jd)).sort((a, b) => b - a); ens.forEach((z, i) => { z.jd = v[i]; }); };   // 终结技：层数高的排到前面（主目标）
     const jdHit = (who, key) => {   // 我方攻击：被击中的敌人 +1 层【解读】
       if (!HT || !who) return;
-      const o = ownerOf(who) || who, T0 = o.kind === "ally" ? tplOf(o) : null, ens = U.filter(z => z.kind === "enemy" && !z.gone); if (!ens.length) return;
+      const o = ownerOf(who) || who, T0 = o.kind === "ally" ? tplOf(o) : null, ens = ENo(); if (!ens.length) return;
       if (!key && who.sm) key = "m";
       if ((key === "s" || key === "u") && T0) { try { const f = (key === "s" ? S2ST : U2ST)[String(T0.id)]; if (f && f({ sts: curRec && curRec.uid === o.id && Array.isArray(curRec.sts) ? curRec.sts : o.st ? Object.keys(o.st).filter(k => o.st[k]) : [], mIn: U.some(x => x.sm && x.sm.owner === o.id && x.sm.mem && !x.gone) })) key += "2"; } catch (e) { /* 按普通 */ } }
       if (o === HT && key === "s2" && curRec && curRec.uid === HT.id) {   // 强化战技：先记下主目标层数（伤害用），再重置
-        const e1 = ens[0], am = Math.max(0, ...ens.slice(1, 3).map(z => num(z.jd)));
+        const e1 = ens[0], am = Math.max(0, ...ens.slice(1, 1 + ens.na).map(z => num(z.jd)));
         curRec.jd0 = num(e1.jd); curRec.jd = num(e1.jd) + (num(HT.eid) >= 1 ? am * 0.5 : 0); curRec.jd2 = JD2; e1.jd = num(HT.eid) >= 1 ? 15 : 1;
       }
       const tb = T0 ? (TGH[T0.id] || {})[key] : null;
-      const hit = !tb ? [ens[0]] : ens.filter((z, i) => i === 0 ? num(tb[0]) > 0 || num(tb[1]) > 0 : num(tb[1]) > 0 || (i <= 2 && num(tb[2]) > 0));
+      const hit = !tb ? [ens[0]] : ens.filter((z, i) => i === 0 ? num(tb[0]) > 0 || num(tb[1]) > 0 : num(tb[1]) > 0 || (i <= ens.na && num(tb[2]) > 0));
       if (o === HT && (key === "s" || key === "s2")) jdAdd(ens[0], 1);   // 战技本身施加 1 层
       for (const z of hit) jdAdd(z, 1);   // 行迹冷漠的诚实
       if (JD2 && hit.length) { const top = hit.reduce((a, b) => num(b.jd) > num(a.jd) ? b : a); jdAdd(top, 1 + ((T0 || {}).path === "智识" ? 2 : 0)); }   // 行迹视界外来信
@@ -4204,7 +4217,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const SUPCJ = ["8001", "8002", "8003", "8004", "8005", "8006", "8007", "8008", "8009", "8010", "1002", "1213", "1414", "1313"], SUPJP = ["1001", "1224", "1413", "1003", "1004"];   // 开拓同行角色：用助战技后姬子•启行进入【同行协议：裁决】/【同行协议：歼破】（按攻略站，含各形态）
     const supProto = u => { const id = String((tplOf(u) || {}).id || ""); return SUPCJ.includes(id) ? "同行协议：裁决" : SUPJP.includes(id) ? "同行协议：歼破" : null; };
     const supCast = (actor, freeWhy) => {   // 使用（actor）/ 额外发动（freeWhy，姬子•启行无消耗）一次助战技：「拓星者」攻击
-      const H = SUP.H, isH = actor === H, zk = isH ? "z2" : "z", e0 = U.find(z => z.kind === "enemy" && !z.gone);
+      const H = SUP.H, isH = actor === H, zk = isH ? "z2" : "z", e0 = mainEn();
       actSeq++; atkCtx = { u: H, k: zk };
       const r = { t, uid: H.id, en: e0 ? e0.id : null, k: freeWhy ? "额外助战技" : "助战技", sup: zk, db: dbSnap(H), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() }; dotRecs.push(r);
       marks.push({ t, uid: actor.id, label: freeWhy ? "额外助战技" : "助战技", color: H.color, from: freeWhy || actor.name });
@@ -4286,10 +4299,10 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       let mUp = 1, mEl = "";   // 三月七（巡猎）【师父】：同谐 / 虚无 / 存护 / 丰饶时普攻削韧 ×2；玲珑：【师父】属性的弱点也能削（tv 315）
       if (X.mstr && (key === "b" || key === "b2") && num(o.skN) > 0) { const pk = byId[skPickTarget(o, num(o.skN), U)]; if (pk && !pk.gone) { const pt = tplOf(pk) || {}; if (["同谐", "虚无", "存护", "丰饶"].includes(pt.path)) mUp = 2; mEl = ELW[pt.elem] || ""; } }
       let addM = 0; for (const z of Array.isArray(X.tghAdd) ? X.tghAdd : []) if (z[0] === key && num(o.eid) >= num(z[2])) addM += num(z[1]);   // 主目标另加的削韧值（同谐主随波逐流、乱破 E2）
-      U.filter(x => x.kind === "enemy" && !x.gone).forEach((en, i) => {
+      const EO = ENo(); EO.forEach((en, i) => {
         const mx = toughMax(en); if (!(mx > 0)) return;
         const m = monOf(en), weak = !el || !m || !m.w || m.w.includes(el) || hasWk(en, el) || (!!mEl && (m.w.includes(mEl) || hasWk(en, mEl)));
-        const base = num(v[1]) + (i === 0 ? num(v[0]) * hitN + addM : i <= 2 ? num(v[2]) : 0); if (!(base > 0)) return;
+        const base = num(v[1]) + (i === 0 ? num(v[0]) * hitN + addM : i <= EO.na ? num(v[2]) : 0); if (!(base > 0)) return;
         if (!en.cmzUsed && !en.cmz) { const cz = U.find(z => z.kind === "ally" && !z.sm && !z.gone && tx(z).cmz && hasSt(z, String(tx(z).cmz.st))); if (cz) en.cmz = cz.id; }   // 结界中我方攻击后：施加【残梅绽】
         const was = !!en.broken;
         if (en.tpr && !was) return;   // 韧性保护：韧性无法被削减（敌人第 18 批）
@@ -4411,7 +4424,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         u.acting = was;
         if (k === "skill") teamFire("aSk", u);
         if (hasEnergy(u) && !noE) { curWhy = `${k === "skill" ? "战技" : "普攻"}回能（秘技 / 不占回合的施放）`; addEnergy(u, actE(u, k), true); }
-        if (isAtk(u, k)) { const e0 = U.find(z => z.kind === "enemy" && !z.gone), r = { t, uid: u.id, en: e0 ? e0.id : null, k: k === "skill" ? "施放战技" : "施放普攻", sup: k === "skill" ? "s" : "b", db: dbSnap(u), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() }; dotRecs.push(r); addLog(`${u.name}「${r.k}」造成伤害（不占回合）`, false, u.color, u.id); log[log.length - 1].dd = [r]; atkAct(u, false, k); }   // 不占回合的施放也算伤害（tv 312）
+        if (isAtk(u, k)) { const e0 = mainEn(), r = { t, uid: u.id, en: e0 ? e0.id : null, k: k === "skill" ? "施放战技" : "施放普攻", sup: k === "skill" ? "s" : "b", db: dbSnap(u), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() }; dotRecs.push(r); addLog(`${u.name}「${r.k}」造成伤害（不占回合）`, false, u.color, u.id); log[log.length - 1].dd = [r]; atkAct(u, false, k); }   // 不占回合的施放也算伤害（tv 312）
       } finally { castDepth--; }
     };
     for (const u of U) if (hasEnergy(u)) {
@@ -4651,7 +4664,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     if (swU && pool > 0) setScore(sw.score + pool, "开局笑点");
     const swqFire = why => {   // 银狼秘技【怪怪怪味豆】：每个波次开始时 1 次头号补给盲盒（固定 99 点好活当赏）
       if (!swU || swU.gone || W.swq === false || openerId(U) !== swU.id) return;
-      const e0 = U.find(z => z.kind === "enemy" && !z.gone);
+      const e0 = mainEn();
       const r = { t, uid: swU.id, en: e0 ? e0.id : null, k: "秘技·头号补给盲盒", swq: 1, db: dbSnap(swU), edb: edbSnap(e0), eAll: edbAll(), seq: seq++, ebk: ebkNow() }; dotRecs.push(r);
       addLog(`${swU.name} 秘技【怪怪怪味豆】：触发【头号补给盲盒】（${why}；固定计入 99 点好活当赏）`, false, swU.color, swU.id); log[log.length - 1].dd = [r];
     };
@@ -4858,7 +4871,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       if (killer && killer.kind === "ally") { const k0 = killEn; killEn = en; try { fireEv("kill", killer); } finally { killEn = k0; } }
       { const m = monOf(en); for (const i of (m && m.p) || []) { const k = MON.sk[i]; if (k && num(k.kbp)) { const s0 = sp; sp = Math.min(spLim(), Math.max(0, sp + num(k.kbp))); addLog(`${en.name}【${k.n}】：受到致命攻击，我方战技点 +${num(k.kbp)}（${s0} → ${sp}）`, false, "var(--enemy)"); } } }   // MON.sk.kbp：归元（敌人第 4 批）
       for (const b of (en.buffs || []).filter(b => b.lst)) { const o = byId[b.lst[0]]; if (o && o.st && o.st[b.lst[1]]) endSt(o, b.lst[1]); }   // 这个敌人身上挂着的状态联动（貊泽【猎物】被消灭）
-      { const nx = U.find(z => z.kind === "enemy" && !z.gone), mv = (en.buffs || []).filter(b => b.mvd);   // 只对一个目标生效的效果：目标被消灭时转到下一个敌人（托帕【负债证明】；游戏里是随机敌人）
+      { const nx = mainEn(), mv = (en.buffs || []).filter(b => b.mvd);   // 只对一个目标生效的效果：目标被消灭时转到下一个敌人（托帕【负债证明】；游戏里是随机敌人）
         if (nx && mv.length) { for (const b of mv) if (!nx.buffs.some(x => x.key === b.key)) nx.buffs.push(b); en.buffs = en.buffs.filter(b => !b.mvd); } }
       syncAw();   // 被消灭的哀悯长臂 / 引路人：添加的弱点重新计算（敌人第 10 批）
       fireAll("ekill", en);   // 敌人被消灭时（事件对象 = 这个敌人）
@@ -4993,7 +5006,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         if (!d || !(d.total > 0)) return;
         curEl = !!(d.el || d.b2el || num(d.bg) > 0 || num(d.punch) > 0);
         const w = SU[uid], ow = w && w.sm ? SU[w.sm.owner] || w : w, killer = ow ? byId[ow.id] : null;
-        const ens = U.filter(z => z.kind === "enemy" && !z.gone && z.ehx > 0); if (!ens.length) return;
+        const EO = ENo(), ens = EO.filter(z => z.ehx > 0); if (!ens.length) return;
         const main = en1 && !en1.gone && en1.ehx > 0 ? en1 : ens[0], others = ens.filter(z => z !== main);
         if (goRec && swU && goRec.uid === swU.id && goRec.act === "ebasic" && goRec.ult) { swCut(d, goRec, main, killer); return; }
         if (!(num(d.mult) > 0) || d.dot || d.brk) { hurtEnemy(main, d.total, killer); return; }
@@ -5018,7 +5031,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
         if (d.tg === 3) { for (const z of [main, ...others]) hurtEnemy(z, per * num(d.v), killer); spill(main, per * num(d.rnd)); return; }
         if (d.tg === 0) spill(main, per * (num(d.v) + num(d.rnd)));
         else { hurtEnemy(main, per * num(d.v), killer); spill(main, per * num(d.rnd)); }
-        const adjs = d.tg === 2 ? others.slice(0, 2) : d.tg === 4 ? others : [];
+        const adjs = d.tg === 2 ? others.slice(0, EO.na) : d.tg === 4 ? others : [];
         for (const z of adjs.slice(0, Math.max(0, Math.round(num(d.adjN))))) hurtEnemy(z, per * num(d.adj), killer);
       };
       const one = (rec, f) => { try { return f(); } catch (e) { return null; } finally { delete rec.__dmg; delete rec.__el; } };
@@ -5071,7 +5084,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
           marks.push({ t, uid: who ? who.id : (U.find(z => z.kind === "ally") || {}).id, label: "爆梗", color: "var(--enemy)", from: "引爆【爆梗】" });
           apply({ id: ev.id, type: "hit", target: "allies", value: num(ev.value, 10) }, null, "var(--enemy)");
         } else if (ev.type === "edmg") {   // 额外伤害（随机盲盒等）：数值单位万，扣第一个在场敌人
-          const who = byId[ev.target], en = U.find(z => z.kind === "enemy" && !z.gone), a = num(ev.value) * 1e4;
+          const who = byId[ev.target], en = mainEn(), a = num(ev.value) * 1e4;
           addLog(`${who ? who.name : "我方"} 额外伤害 ${num(ev.value)} 万（手动补的，比如随机盲盒）${en ? " → " + en.name : ""}`, false, who ? who.color : "var(--accent)", who ? who.id : undefined);
           if (eHpOn && en && a > 0) { curEl = true; hurtEnemy(en, a, who || null); }
         } else apply({ id: ev.id, type: ev.type, target: ev.target, value: ev.value }, null, "var(--accent)");
@@ -7811,9 +7824,9 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
   function migrateTpl(s) {
     if (!s || !Array.isArray(s.units)) return;
     syncInfoRows(s);
-    if (s.tv >= 336) return;
+    if (s.tv >= 337) return;
     bumpIdsOf(s);
-    if (s.tv >= 2) { const keep = S; S = s; try { for (const u of s.units) if (u.hpB == null) setBaseStats(u); if (!(s.tv >= 4)) fixTpl4(s); if (!(s.tv >= 5)) fixTpl5(s); if (!(s.tv >= 6)) fixTpl6(s); if (!(s.tv >= 7)) fixTpl7(s); if (!(s.tv >= 8)) fixTpl8(s); if (!(s.tv >= 9)) fixTpl9(s); if (!(s.tv >= 10)) fixTpl10(s); if (!(s.tv >= 11)) fixTpl11(s); if (!(s.tv >= 12)) fixTpl12(s); if (!(s.tv >= 13)) fixTpl13(s); if (!(s.tv >= 14)) fixTpl14(s); if (!(s.tv >= 15)) fixTpl15(s); if (!(s.tv >= 16)) fixTpl16(s); if (!(s.tv >= 17)) fixTpl17(s); if (!(s.tv >= 18)) fixTpl18(s); if (!(s.tv >= 19)) fixTpl19(s); if (!(s.tv >= 20)) fixTpl20(s); if (!(s.tv >= 21)) fixTpl21(s); if (!(s.tv >= 22)) fixTpl22(s); if (!(s.tv >= 23)) fixTpl23(s); if (!(s.tv >= 24)) fixTpl24(s); if (!(s.tv >= 25)) fixTpl25(s); if (!(s.tv >= 26)) fixTpl26(s); if (!(s.tv >= 27)) fixTpl27(s); if (!(s.tv >= 28)) fixTpl28(s); if (!(s.tv >= 29)) fixTpl29(s); if (!(s.tv >= 30)) fixTpl30(s); if (!(s.tv >= 31)) fixTpl31(s); if (!(s.tv >= 32)) fixTpl32(s); if (!(s.tv >= 33)) fixTpl33(s); if (!(s.tv >= 34)) fixTpl34(s); if (!(s.tv >= 35)) fixTpl35(s); if (!(s.tv >= 36)) fixTpl36(s); if (!(s.tv >= 37)) fixTpl37(s); if (!(s.tv >= 38)) fixTpl38(s); if (!(s.tv >= 39)) fixTpl39(s); if (!(s.tv >= 40)) fixTpl40(s); if (!(s.tv >= 41)) fixTpl41(s); if (!(s.tv >= 42)) fixTpl42(s); if (!(s.tv >= 43)) fixTpl43(s); if (!(s.tv >= 44)) fixTpl44(s); if (!(s.tv >= 45)) fixTpl45(s); if (!(s.tv >= 46)) fixTpl46(s); if (!(s.tv >= 47)) fixTpl47(s); if (!(s.tv >= 48)) fixTpl48(s); if (!(s.tv >= 49)) fixTpl49(s); if (!(s.tv >= 50)) fixTpl50(s); if (!(s.tv >= 51)) fixTpl51(s); if (!(s.tv >= 52)) fixTpl52(s); if (!(s.tv >= 53)) fixTpl53(s); if (!(s.tv >= 54)) fixTpl54(s); if (!(s.tv >= 55)) fixTpl55(s); if (!(s.tv >= 56)) fixTpl56(s); if (!(s.tv >= 57)) fixTpl57(s); if (!(s.tv >= 58)) fixTpl58(s); if (!(s.tv >= 59)) fixTpl59(s); if (!(s.tv >= 60)) fixTpl60(s); if (!(s.tv >= 61)) fixTpl61(s); if (!(s.tv >= 62)) fixTpl62(s); if (!(s.tv >= 63)) fixTpl63(s); if (!(s.tv >= 64)) fixTpl64(s); if (!(s.tv >= 65)) fixTpl65(s); if (!(s.tv >= 66)) fixTpl66(s); if (!(s.tv >= 67)) fixTpl67(s); if (!(s.tv >= 68)) fixTpl68(s); if (!(s.tv >= 69)) fixTpl69(s); if (!(s.tv >= 70)) fixTpl70(s); if (!(s.tv >= 71)) fixTpl71(s); if (!(s.tv >= 72)) fixTpl72(s); if (!(s.tv >= 73)) fixTpl73(s); if (!(s.tv >= 74)) fixTpl74(s); if (!(s.tv >= 75)) fixTpl75(s); if (!(s.tv >= 76)) fixTpl76(s); if (!(s.tv >= 77)) fixTpl77(s); if (!(s.tv >= 78)) fixTpl78(s); if (!(s.tv >= 79)) fixTpl79(s); if (!(s.tv >= 80)) fixTpl80(s); if (!(s.tv >= 81)) fixTpl81(s); if (!(s.tv >= 82)) fixTpl82(s); if (!(s.tv >= 83)) fixTpl83(s); if (!(s.tv >= 84)) fixTpl84(s); if (!(s.tv >= 85)) fixTpl85(s); if (!(s.tv >= 86)) fixTpl86(s); if (!(s.tv >= 87)) fixTpl87(s); if (!(s.tv >= 88)) fixTpl88(s); if (!(s.tv >= 89)) fixTpl89(s); if (!(s.tv >= 90)) fixTpl90(s); if (!(s.tv >= 91)) fixTpl91(s); if (!(s.tv >= 92)) fixTpl92(s); if (!(s.tv >= 93)) fixTpl93(s); if (!(s.tv >= 94)) fixTpl94(s); if (!(s.tv >= 95)) fixTpl95(s); if (!(s.tv >= 96)) fixTpl96(s); if (!(s.tv >= 97)) fixTpl97(s); if (!(s.tv >= 98)) fixTpl98(s); if (!(s.tv >= 99)) fixTpl99(s); if (!(s.tv >= 100)) fixTpl100(s); if (!(s.tv >= 101)) fixTpl101(s); if (!(s.tv >= 102)) fixTpl102(s); if (!(s.tv >= 103)) fixTpl103(s); if (!(s.tv >= 104)) fixTpl104(s); if (!(s.tv >= 105)) fixTpl105(s); if (!(s.tv >= 106)) fixTpl106(s); if (!(s.tv >= 107)) fixTpl107(s); if (!(s.tv >= 108)) fixTpl108(s); if (!(s.tv >= 109)) fixTpl109(s); if (!(s.tv >= 110)) fixTpl110(s); if (!(s.tv >= 111)) fixTpl111(s); if (!(s.tv >= 112)) fixTpl112(s); if (!(s.tv >= 113)) fixTpl113(s); if (!(s.tv >= 114)) fixTpl114(s); if (!(s.tv >= 115)) fixTpl115(s); if (!(s.tv >= 116)) fixTpl116(s); if (!(s.tv >= 117)) fixTpl117(s); if (!(s.tv >= 118)) fixTpl118(s); if (!(s.tv >= 119)) fixTpl119(s); if (!(s.tv >= 120)) fixTpl120(s); if (!(s.tv >= 121)) fixTpl121(s); if (!(s.tv >= 122)) fixTpl122(s); if (!(s.tv >= 123)) fixTpl123(s); if (!(s.tv >= 124)) fixTpl124(s); if (!(s.tv >= 125)) fixTpl125(s); if (!(s.tv >= 126)) fixTpl126(s); if (!(s.tv >= 127)) fixTpl127(s); if (!(s.tv >= 128)) fixTpl128(s); if (!(s.tv >= 129)) fixTpl129(s); if (!(s.tv >= 130)) fixTpl130(s); if (!(s.tv >= 131)) fixTpl131(s); if (!(s.tv >= 132)) fixTpl132(s); if (!(s.tv >= 133)) fixTpl133(s); if (!(s.tv >= 134)) fixTpl134(s); if (!(s.tv >= 135)) fixTpl135(s); if (!(s.tv >= 136)) fixTpl136(s); if (!(s.tv >= 137)) fixTpl137(s); if (!(s.tv >= 138)) fixTpl138(s); if (!(s.tv >= 139)) fixTpl139(s); if (!(s.tv >= 141)) fixTpl141(s); if (!(s.tv >= 142)) fixTpl142(s); if (!(s.tv >= 143)) fixTpl143(s); if (!(s.tv >= 144)) fixTpl144(s); if (!(s.tv >= 145)) fixTpl145(s); if (!(s.tv >= 146)) fixTpl146(s); if (!(s.tv >= 147)) fixTpl147(s); if (!(s.tv >= 148)) fixTpl148(s); if (!(s.tv >= 149)) fixTpl149(s); if (!(s.tv >= 150)) fixTpl150(s); if (!(s.tv >= 151)) fixTpl151(s); if (!(s.tv >= 152)) fixTpl152(s); if (!(s.tv >= 153)) fixTpl153(s); if (!(s.tv >= 154)) fixTpl154(s); if (!(s.tv >= 155)) fixTpl155(s); if (!(s.tv >= 156)) fixTpl156(s); if (!(s.tv >= 157)) fixTpl157(s); if (!(s.tv >= 158)) fixTpl158(s); if (!(s.tv >= 159)) fixTpl159(s); if (!(s.tv >= 160)) fixTpl160(s); if (!(s.tv >= 161)) fixTpl161(s); if (!(s.tv >= 162)) fixTpl162(s); if (!(s.tv >= 163)) fixTpl163(s); if (!(s.tv >= 164)) fixTpl164(s); if (!(s.tv >= 165)) fixTpl165(s); if (!(s.tv >= 166)) fixTpl166(s); if (!(s.tv >= 167)) fixTpl167(s); if (!(s.tv >= 168)) fixTpl168(s); if (!(s.tv >= 169)) fixTpl169(s); if (!(s.tv >= 170)) fixTpl170(s); if (!(s.tv >= 171)) fixTpl171(s); if (!(s.tv >= 172)) fixTpl172(s); if (!(s.tv >= 173)) fixTpl173(s); if (!(s.tv >= 174)) fixTpl174(s); if (!(s.tv >= 175)) fixTpl175(s); if (!(s.tv >= 176)) fixTpl176(s); if (!(s.tv >= 177)) fixTpl177(s); if (!(s.tv >= 178)) fixTpl178(s); if (!(s.tv >= 179)) fixTpl179(s); if (!(s.tv >= 180)) fixTpl180(s); if (!(s.tv >= 181)) fixTpl181(s); if (!(s.tv >= 182)) fixTpl182(s); if (!(s.tv >= 183)) fixTpl183(s); if (!(s.tv >= 184)) fixTpl184(s); if (!(s.tv >= 185)) fixTpl185(s); if (!(s.tv >= 186)) fixTpl186(s); if (!(s.tv >= 187)) fixTpl187(s); if (!(s.tv >= 188)) fixTpl188(s); if (!(s.tv >= 189)) fixTpl189(s); if (!(s.tv >= 190)) fixTpl190(s); if (!(s.tv >= 191)) fixTpl191(s); if (!(s.tv >= 192)) fixTpl192(s); if (!(s.tv >= 193)) fixTpl193(s); if (!(s.tv >= 194)) fixTpl194(s); if (!(s.tv >= 195)) fixTpl195(s); if (!(s.tv >= 196)) fixTpl196(s); if (!(s.tv >= 197)) fixTpl197(s); if (!(s.tv >= 198)) fixTpl198(s); if (!(s.tv >= 199)) fixTpl199(s); if (!(s.tv >= 200)) fixTpl200(s); if (!(s.tv >= 201)) fixTpl201(s); if (!(s.tv >= 202)) fixTpl202(s); if (!(s.tv >= 203)) fixTpl203(s); if (!(s.tv >= 204)) fixTpl204(s); if (!(s.tv >= 205)) fixTpl205(s); if (!(s.tv >= 206)) fixTpl206(s); if (!(s.tv >= 207)) fixTpl207(s); if (!(s.tv >= 208)) fixTpl208(s); if (!(s.tv >= 209)) fixTpl209(s); if (!(s.tv >= 210)) fixTpl210(s); if (!(s.tv >= 211)) fixTpl211(s); if (!(s.tv >= 212)) fixTpl212(s); if (!(s.tv >= 213)) fixTpl213(s); if (!(s.tv >= 214)) fixTpl214(s); if (!(s.tv >= 215)) fixTpl215(s); if (!(s.tv >= 216)) fixTpl216(s); if (!(s.tv >= 217)) fixTpl217(s); if (!(s.tv >= 218)) fixTpl218(s); if (!(s.tv >= 219)) fixTpl219(s); if (!(s.tv >= 220)) fixTpl220(s); if (!(s.tv >= 221)) fixTpl221(s); if (!(s.tv >= 222)) fixTpl222(s); if (!(s.tv >= 223)) fixTpl223(s); if (!(s.tv >= 224)) fixTpl224(s); if (!(s.tv >= 225)) fixTpl225(s); if (!(s.tv >= 226)) fixTpl226(s); if (!(s.tv >= 227)) fixTpl227(s); if (!(s.tv >= 228)) fixTpl228(s); if (!(s.tv >= 229)) fixTpl229(s); if (!(s.tv >= 230)) fixTpl230(s); if (!(s.tv >= 231)) fixTpl231(s); if (!(s.tv >= 232)) fixTpl232(s); if (!(s.tv >= 233)) fixTpl233(s); if (!(s.tv >= 234)) fixTpl234(s); if (!(s.tv >= 235)) fixTpl235(s); if (!(s.tv >= 236)) fixTpl236(s); if (!(s.tv >= 237)) fixTpl237(s); if (!(s.tv >= 238)) fixTpl238(s); if (!(s.tv >= 239)) fixTpl239(s); if (!(s.tv >= 240)) fixTpl240(s); if (!(s.tv >= 241)) fixTpl241(s); if (!(s.tv >= 242)) fixTpl242(s); if (!(s.tv >= 243)) fixTpl243(s); if (!(s.tv >= 244)) fixTpl244(s); if (!(s.tv >= 245)) fixTpl245(s); if (!(s.tv >= 246)) fixTpl246(s); if (!(s.tv >= 247)) fixTpl247(s); if (!(s.tv >= 248)) fixTpl248(s); if (!(s.tv >= 249)) fixTpl249(s); if (!(s.tv >= 250)) fixTpl250(s); if (!(s.tv >= 251)) fixTpl251(s); if (!(s.tv >= 252)) fixTpl252(s); if (!(s.tv >= 253)) fixTpl253(s); if (!(s.tv >= 254)) fixTpl254(s); if (!(s.tv >= 255)) fixTpl255(s); if (!(s.tv >= 256)) fixTpl256(s); if (!(s.tv >= 257)) fixTpl257(s); if (!(s.tv >= 258)) fixTpl258(s); if (!(s.tv >= 259)) fixTpl259(s); if (!(s.tv >= 260)) fixTpl260(s); if (!(s.tv >= 261)) fixTpl261(s); if (!(s.tv >= 262)) fixTpl262(s); if (!(s.tv >= 263)) fixTpl263(s); if (!(s.tv >= 264)) fixTpl264(s); if (!(s.tv >= 265)) fixTpl265(s); if (!(s.tv >= 266)) fixTpl266(s); if (!(s.tv >= 267)) fixTpl267(s); if (!(s.tv >= 268)) fixTpl268(s); if (!(s.tv >= 269)) fixTpl269(s); if (!(s.tv >= 270)) fixTpl270(s); if (!(s.tv >= 271)) fixTpl271(s); if (!(s.tv >= 272)) fixTpl272(s); if (!(s.tv >= 273)) fixTpl273(s); if (!(s.tv >= 274)) fixTpl274(s); if (!(s.tv >= 275)) fixTpl275(s); if (!(s.tv >= 276)) fixTpl276(s); if (!(s.tv >= 277)) fixTpl277(s); if (!(s.tv >= 278)) fixTpl278(s); if (!(s.tv >= 279)) fixTpl279(s); if (!(s.tv >= 280)) fixTpl280(s); if (!(s.tv >= 281)) fixTpl281(s); if (!(s.tv >= 282)) fixTpl282(s); if (!(s.tv >= 283)) fixTpl283(s); if (!(s.tv >= 284)) fixTpl284(s); if (!(s.tv >= 285)) fixTpl285(s); if (!(s.tv >= 286)) fixTpl286(s); if (!(s.tv >= 287)) fixTpl287(s); if (!(s.tv >= 288)) fixTpl288(s); if (!(s.tv >= 289)) fixTpl289(s); if (!(s.tv >= 290)) fixTpl290(s); if (!(s.tv >= 291)) fixTpl291(s); if (!(s.tv >= 292)) fixTpl292(s); if (!(s.tv >= 293)) fixTpl293(s); if (!(s.tv >= 294)) fixTpl294(s); if (!(s.tv >= 295)) fixTpl295(s); if (!(s.tv >= 296)) fixTpl296(s); if (!(s.tv >= 297)) fixTpl297(s); if (!(s.tv >= 298)) fixTpl298(s); if (!(s.tv >= 299)) fixTpl299(s); if (!(s.tv >= 300)) fixTpl300(s); if (!(s.tv >= 301)) fixTpl301(s); if (!(s.tv >= 302)) fixTpl302(s); if (!(s.tv >= 303)) fixTpl303(s); if (!(s.tv >= 304)) fixTpl304(s); if (!(s.tv >= 305)) fixTpl305(s); if (!(s.tv >= 306)) fixTpl306(s); if (!(s.tv >= 307)) fixTpl307(s); if (!(s.tv >= 308)) fixTpl308(s); if (!(s.tv >= 309)) fixTpl309(s); if (!(s.tv >= 310)) fixTpl310(s); if (!(s.tv >= 311)) fixTpl311(s); if (!(s.tv >= 312)) fixTpl312(s); if (!(s.tv >= 313)) fixTpl313(s); if (!(s.tv >= 314)) fixTpl314(s); if (!(s.tv >= 315)) fixTpl315(s); if (!(s.tv >= 316)) fixTpl316(s); if (!(s.tv >= 317)) fixTpl317(s); if (!(s.tv >= 318)) fixTpl318(s); if (!(s.tv >= 319)) fixTpl319(s); if (!(s.tv >= 320)) fixTpl320(s); if (!(s.tv >= 321)) fixTpl321(s); if (!(s.tv >= 322)) fixTpl322(s); if (!(s.tv >= 323)) fixTpl323(s); if (!(s.tv >= 324)) fixTpl324(s); if (!(s.tv >= 325)) fixTpl325(s); if (!(s.tv >= 326)) fixTpl326(s); if (!(s.tv >= 327)) fixTpl327(s); if (!(s.tv >= 328)) fixTpl328(s); if (!(s.tv >= 329)) fixTpl329(s); if (!(s.tv >= 330)) fixTpl330(s); if (!(s.tv >= 331)) fixTpl331(s); if (!(s.tv >= 332)) fixTpl332(s); if (!(s.tv >= 333)) fixTpl333(s); if (!(s.tv >= 334)) fixTpl334(s); if (!(s.tv >= 335)) fixTpl335(s); if (!(s.tv >= 336)) fixTpl336(s); } finally { S = keep; } s.tv = 336; return; }
+    if (s.tv >= 2) { const keep = S; S = s; try { for (const u of s.units) if (u.hpB == null) setBaseStats(u); if (!(s.tv >= 4)) fixTpl4(s); if (!(s.tv >= 5)) fixTpl5(s); if (!(s.tv >= 6)) fixTpl6(s); if (!(s.tv >= 7)) fixTpl7(s); if (!(s.tv >= 8)) fixTpl8(s); if (!(s.tv >= 9)) fixTpl9(s); if (!(s.tv >= 10)) fixTpl10(s); if (!(s.tv >= 11)) fixTpl11(s); if (!(s.tv >= 12)) fixTpl12(s); if (!(s.tv >= 13)) fixTpl13(s); if (!(s.tv >= 14)) fixTpl14(s); if (!(s.tv >= 15)) fixTpl15(s); if (!(s.tv >= 16)) fixTpl16(s); if (!(s.tv >= 17)) fixTpl17(s); if (!(s.tv >= 18)) fixTpl18(s); if (!(s.tv >= 19)) fixTpl19(s); if (!(s.tv >= 20)) fixTpl20(s); if (!(s.tv >= 21)) fixTpl21(s); if (!(s.tv >= 22)) fixTpl22(s); if (!(s.tv >= 23)) fixTpl23(s); if (!(s.tv >= 24)) fixTpl24(s); if (!(s.tv >= 25)) fixTpl25(s); if (!(s.tv >= 26)) fixTpl26(s); if (!(s.tv >= 27)) fixTpl27(s); if (!(s.tv >= 28)) fixTpl28(s); if (!(s.tv >= 29)) fixTpl29(s); if (!(s.tv >= 30)) fixTpl30(s); if (!(s.tv >= 31)) fixTpl31(s); if (!(s.tv >= 32)) fixTpl32(s); if (!(s.tv >= 33)) fixTpl33(s); if (!(s.tv >= 34)) fixTpl34(s); if (!(s.tv >= 35)) fixTpl35(s); if (!(s.tv >= 36)) fixTpl36(s); if (!(s.tv >= 37)) fixTpl37(s); if (!(s.tv >= 38)) fixTpl38(s); if (!(s.tv >= 39)) fixTpl39(s); if (!(s.tv >= 40)) fixTpl40(s); if (!(s.tv >= 41)) fixTpl41(s); if (!(s.tv >= 42)) fixTpl42(s); if (!(s.tv >= 43)) fixTpl43(s); if (!(s.tv >= 44)) fixTpl44(s); if (!(s.tv >= 45)) fixTpl45(s); if (!(s.tv >= 46)) fixTpl46(s); if (!(s.tv >= 47)) fixTpl47(s); if (!(s.tv >= 48)) fixTpl48(s); if (!(s.tv >= 49)) fixTpl49(s); if (!(s.tv >= 50)) fixTpl50(s); if (!(s.tv >= 51)) fixTpl51(s); if (!(s.tv >= 52)) fixTpl52(s); if (!(s.tv >= 53)) fixTpl53(s); if (!(s.tv >= 54)) fixTpl54(s); if (!(s.tv >= 55)) fixTpl55(s); if (!(s.tv >= 56)) fixTpl56(s); if (!(s.tv >= 57)) fixTpl57(s); if (!(s.tv >= 58)) fixTpl58(s); if (!(s.tv >= 59)) fixTpl59(s); if (!(s.tv >= 60)) fixTpl60(s); if (!(s.tv >= 61)) fixTpl61(s); if (!(s.tv >= 62)) fixTpl62(s); if (!(s.tv >= 63)) fixTpl63(s); if (!(s.tv >= 64)) fixTpl64(s); if (!(s.tv >= 65)) fixTpl65(s); if (!(s.tv >= 66)) fixTpl66(s); if (!(s.tv >= 67)) fixTpl67(s); if (!(s.tv >= 68)) fixTpl68(s); if (!(s.tv >= 69)) fixTpl69(s); if (!(s.tv >= 70)) fixTpl70(s); if (!(s.tv >= 71)) fixTpl71(s); if (!(s.tv >= 72)) fixTpl72(s); if (!(s.tv >= 73)) fixTpl73(s); if (!(s.tv >= 74)) fixTpl74(s); if (!(s.tv >= 75)) fixTpl75(s); if (!(s.tv >= 76)) fixTpl76(s); if (!(s.tv >= 77)) fixTpl77(s); if (!(s.tv >= 78)) fixTpl78(s); if (!(s.tv >= 79)) fixTpl79(s); if (!(s.tv >= 80)) fixTpl80(s); if (!(s.tv >= 81)) fixTpl81(s); if (!(s.tv >= 82)) fixTpl82(s); if (!(s.tv >= 83)) fixTpl83(s); if (!(s.tv >= 84)) fixTpl84(s); if (!(s.tv >= 85)) fixTpl85(s); if (!(s.tv >= 86)) fixTpl86(s); if (!(s.tv >= 87)) fixTpl87(s); if (!(s.tv >= 88)) fixTpl88(s); if (!(s.tv >= 89)) fixTpl89(s); if (!(s.tv >= 90)) fixTpl90(s); if (!(s.tv >= 91)) fixTpl91(s); if (!(s.tv >= 92)) fixTpl92(s); if (!(s.tv >= 93)) fixTpl93(s); if (!(s.tv >= 94)) fixTpl94(s); if (!(s.tv >= 95)) fixTpl95(s); if (!(s.tv >= 96)) fixTpl96(s); if (!(s.tv >= 97)) fixTpl97(s); if (!(s.tv >= 98)) fixTpl98(s); if (!(s.tv >= 99)) fixTpl99(s); if (!(s.tv >= 100)) fixTpl100(s); if (!(s.tv >= 101)) fixTpl101(s); if (!(s.tv >= 102)) fixTpl102(s); if (!(s.tv >= 103)) fixTpl103(s); if (!(s.tv >= 104)) fixTpl104(s); if (!(s.tv >= 105)) fixTpl105(s); if (!(s.tv >= 106)) fixTpl106(s); if (!(s.tv >= 107)) fixTpl107(s); if (!(s.tv >= 108)) fixTpl108(s); if (!(s.tv >= 109)) fixTpl109(s); if (!(s.tv >= 110)) fixTpl110(s); if (!(s.tv >= 111)) fixTpl111(s); if (!(s.tv >= 112)) fixTpl112(s); if (!(s.tv >= 113)) fixTpl113(s); if (!(s.tv >= 114)) fixTpl114(s); if (!(s.tv >= 115)) fixTpl115(s); if (!(s.tv >= 116)) fixTpl116(s); if (!(s.tv >= 117)) fixTpl117(s); if (!(s.tv >= 118)) fixTpl118(s); if (!(s.tv >= 119)) fixTpl119(s); if (!(s.tv >= 120)) fixTpl120(s); if (!(s.tv >= 121)) fixTpl121(s); if (!(s.tv >= 122)) fixTpl122(s); if (!(s.tv >= 123)) fixTpl123(s); if (!(s.tv >= 124)) fixTpl124(s); if (!(s.tv >= 125)) fixTpl125(s); if (!(s.tv >= 126)) fixTpl126(s); if (!(s.tv >= 127)) fixTpl127(s); if (!(s.tv >= 128)) fixTpl128(s); if (!(s.tv >= 129)) fixTpl129(s); if (!(s.tv >= 130)) fixTpl130(s); if (!(s.tv >= 131)) fixTpl131(s); if (!(s.tv >= 132)) fixTpl132(s); if (!(s.tv >= 133)) fixTpl133(s); if (!(s.tv >= 134)) fixTpl134(s); if (!(s.tv >= 135)) fixTpl135(s); if (!(s.tv >= 136)) fixTpl136(s); if (!(s.tv >= 137)) fixTpl137(s); if (!(s.tv >= 138)) fixTpl138(s); if (!(s.tv >= 139)) fixTpl139(s); if (!(s.tv >= 141)) fixTpl141(s); if (!(s.tv >= 142)) fixTpl142(s); if (!(s.tv >= 143)) fixTpl143(s); if (!(s.tv >= 144)) fixTpl144(s); if (!(s.tv >= 145)) fixTpl145(s); if (!(s.tv >= 146)) fixTpl146(s); if (!(s.tv >= 147)) fixTpl147(s); if (!(s.tv >= 148)) fixTpl148(s); if (!(s.tv >= 149)) fixTpl149(s); if (!(s.tv >= 150)) fixTpl150(s); if (!(s.tv >= 151)) fixTpl151(s); if (!(s.tv >= 152)) fixTpl152(s); if (!(s.tv >= 153)) fixTpl153(s); if (!(s.tv >= 154)) fixTpl154(s); if (!(s.tv >= 155)) fixTpl155(s); if (!(s.tv >= 156)) fixTpl156(s); if (!(s.tv >= 157)) fixTpl157(s); if (!(s.tv >= 158)) fixTpl158(s); if (!(s.tv >= 159)) fixTpl159(s); if (!(s.tv >= 160)) fixTpl160(s); if (!(s.tv >= 161)) fixTpl161(s); if (!(s.tv >= 162)) fixTpl162(s); if (!(s.tv >= 163)) fixTpl163(s); if (!(s.tv >= 164)) fixTpl164(s); if (!(s.tv >= 165)) fixTpl165(s); if (!(s.tv >= 166)) fixTpl166(s); if (!(s.tv >= 167)) fixTpl167(s); if (!(s.tv >= 168)) fixTpl168(s); if (!(s.tv >= 169)) fixTpl169(s); if (!(s.tv >= 170)) fixTpl170(s); if (!(s.tv >= 171)) fixTpl171(s); if (!(s.tv >= 172)) fixTpl172(s); if (!(s.tv >= 173)) fixTpl173(s); if (!(s.tv >= 174)) fixTpl174(s); if (!(s.tv >= 175)) fixTpl175(s); if (!(s.tv >= 176)) fixTpl176(s); if (!(s.tv >= 177)) fixTpl177(s); if (!(s.tv >= 178)) fixTpl178(s); if (!(s.tv >= 179)) fixTpl179(s); if (!(s.tv >= 180)) fixTpl180(s); if (!(s.tv >= 181)) fixTpl181(s); if (!(s.tv >= 182)) fixTpl182(s); if (!(s.tv >= 183)) fixTpl183(s); if (!(s.tv >= 184)) fixTpl184(s); if (!(s.tv >= 185)) fixTpl185(s); if (!(s.tv >= 186)) fixTpl186(s); if (!(s.tv >= 187)) fixTpl187(s); if (!(s.tv >= 188)) fixTpl188(s); if (!(s.tv >= 189)) fixTpl189(s); if (!(s.tv >= 190)) fixTpl190(s); if (!(s.tv >= 191)) fixTpl191(s); if (!(s.tv >= 192)) fixTpl192(s); if (!(s.tv >= 193)) fixTpl193(s); if (!(s.tv >= 194)) fixTpl194(s); if (!(s.tv >= 195)) fixTpl195(s); if (!(s.tv >= 196)) fixTpl196(s); if (!(s.tv >= 197)) fixTpl197(s); if (!(s.tv >= 198)) fixTpl198(s); if (!(s.tv >= 199)) fixTpl199(s); if (!(s.tv >= 200)) fixTpl200(s); if (!(s.tv >= 201)) fixTpl201(s); if (!(s.tv >= 202)) fixTpl202(s); if (!(s.tv >= 203)) fixTpl203(s); if (!(s.tv >= 204)) fixTpl204(s); if (!(s.tv >= 205)) fixTpl205(s); if (!(s.tv >= 206)) fixTpl206(s); if (!(s.tv >= 207)) fixTpl207(s); if (!(s.tv >= 208)) fixTpl208(s); if (!(s.tv >= 209)) fixTpl209(s); if (!(s.tv >= 210)) fixTpl210(s); if (!(s.tv >= 211)) fixTpl211(s); if (!(s.tv >= 212)) fixTpl212(s); if (!(s.tv >= 213)) fixTpl213(s); if (!(s.tv >= 214)) fixTpl214(s); if (!(s.tv >= 215)) fixTpl215(s); if (!(s.tv >= 216)) fixTpl216(s); if (!(s.tv >= 217)) fixTpl217(s); if (!(s.tv >= 218)) fixTpl218(s); if (!(s.tv >= 219)) fixTpl219(s); if (!(s.tv >= 220)) fixTpl220(s); if (!(s.tv >= 221)) fixTpl221(s); if (!(s.tv >= 222)) fixTpl222(s); if (!(s.tv >= 223)) fixTpl223(s); if (!(s.tv >= 224)) fixTpl224(s); if (!(s.tv >= 225)) fixTpl225(s); if (!(s.tv >= 226)) fixTpl226(s); if (!(s.tv >= 227)) fixTpl227(s); if (!(s.tv >= 228)) fixTpl228(s); if (!(s.tv >= 229)) fixTpl229(s); if (!(s.tv >= 230)) fixTpl230(s); if (!(s.tv >= 231)) fixTpl231(s); if (!(s.tv >= 232)) fixTpl232(s); if (!(s.tv >= 233)) fixTpl233(s); if (!(s.tv >= 234)) fixTpl234(s); if (!(s.tv >= 235)) fixTpl235(s); if (!(s.tv >= 236)) fixTpl236(s); if (!(s.tv >= 237)) fixTpl237(s); if (!(s.tv >= 238)) fixTpl238(s); if (!(s.tv >= 239)) fixTpl239(s); if (!(s.tv >= 240)) fixTpl240(s); if (!(s.tv >= 241)) fixTpl241(s); if (!(s.tv >= 242)) fixTpl242(s); if (!(s.tv >= 243)) fixTpl243(s); if (!(s.tv >= 244)) fixTpl244(s); if (!(s.tv >= 245)) fixTpl245(s); if (!(s.tv >= 246)) fixTpl246(s); if (!(s.tv >= 247)) fixTpl247(s); if (!(s.tv >= 248)) fixTpl248(s); if (!(s.tv >= 249)) fixTpl249(s); if (!(s.tv >= 250)) fixTpl250(s); if (!(s.tv >= 251)) fixTpl251(s); if (!(s.tv >= 252)) fixTpl252(s); if (!(s.tv >= 253)) fixTpl253(s); if (!(s.tv >= 254)) fixTpl254(s); if (!(s.tv >= 255)) fixTpl255(s); if (!(s.tv >= 256)) fixTpl256(s); if (!(s.tv >= 257)) fixTpl257(s); if (!(s.tv >= 258)) fixTpl258(s); if (!(s.tv >= 259)) fixTpl259(s); if (!(s.tv >= 260)) fixTpl260(s); if (!(s.tv >= 261)) fixTpl261(s); if (!(s.tv >= 262)) fixTpl262(s); if (!(s.tv >= 263)) fixTpl263(s); if (!(s.tv >= 264)) fixTpl264(s); if (!(s.tv >= 265)) fixTpl265(s); if (!(s.tv >= 266)) fixTpl266(s); if (!(s.tv >= 267)) fixTpl267(s); if (!(s.tv >= 268)) fixTpl268(s); if (!(s.tv >= 269)) fixTpl269(s); if (!(s.tv >= 270)) fixTpl270(s); if (!(s.tv >= 271)) fixTpl271(s); if (!(s.tv >= 272)) fixTpl272(s); if (!(s.tv >= 273)) fixTpl273(s); if (!(s.tv >= 274)) fixTpl274(s); if (!(s.tv >= 275)) fixTpl275(s); if (!(s.tv >= 276)) fixTpl276(s); if (!(s.tv >= 277)) fixTpl277(s); if (!(s.tv >= 278)) fixTpl278(s); if (!(s.tv >= 279)) fixTpl279(s); if (!(s.tv >= 280)) fixTpl280(s); if (!(s.tv >= 281)) fixTpl281(s); if (!(s.tv >= 282)) fixTpl282(s); if (!(s.tv >= 283)) fixTpl283(s); if (!(s.tv >= 284)) fixTpl284(s); if (!(s.tv >= 285)) fixTpl285(s); if (!(s.tv >= 286)) fixTpl286(s); if (!(s.tv >= 287)) fixTpl287(s); if (!(s.tv >= 288)) fixTpl288(s); if (!(s.tv >= 289)) fixTpl289(s); if (!(s.tv >= 290)) fixTpl290(s); if (!(s.tv >= 291)) fixTpl291(s); if (!(s.tv >= 292)) fixTpl292(s); if (!(s.tv >= 293)) fixTpl293(s); if (!(s.tv >= 294)) fixTpl294(s); if (!(s.tv >= 295)) fixTpl295(s); if (!(s.tv >= 296)) fixTpl296(s); if (!(s.tv >= 297)) fixTpl297(s); if (!(s.tv >= 298)) fixTpl298(s); if (!(s.tv >= 299)) fixTpl299(s); if (!(s.tv >= 300)) fixTpl300(s); if (!(s.tv >= 301)) fixTpl301(s); if (!(s.tv >= 302)) fixTpl302(s); if (!(s.tv >= 303)) fixTpl303(s); if (!(s.tv >= 304)) fixTpl304(s); if (!(s.tv >= 305)) fixTpl305(s); if (!(s.tv >= 306)) fixTpl306(s); if (!(s.tv >= 307)) fixTpl307(s); if (!(s.tv >= 308)) fixTpl308(s); if (!(s.tv >= 309)) fixTpl309(s); if (!(s.tv >= 310)) fixTpl310(s); if (!(s.tv >= 311)) fixTpl311(s); if (!(s.tv >= 312)) fixTpl312(s); if (!(s.tv >= 313)) fixTpl313(s); if (!(s.tv >= 314)) fixTpl314(s); if (!(s.tv >= 315)) fixTpl315(s); if (!(s.tv >= 316)) fixTpl316(s); if (!(s.tv >= 317)) fixTpl317(s); if (!(s.tv >= 318)) fixTpl318(s); if (!(s.tv >= 319)) fixTpl319(s); if (!(s.tv >= 320)) fixTpl320(s); if (!(s.tv >= 321)) fixTpl321(s); if (!(s.tv >= 322)) fixTpl322(s); if (!(s.tv >= 323)) fixTpl323(s); if (!(s.tv >= 324)) fixTpl324(s); if (!(s.tv >= 325)) fixTpl325(s); if (!(s.tv >= 326)) fixTpl326(s); if (!(s.tv >= 327)) fixTpl327(s); if (!(s.tv >= 328)) fixTpl328(s); if (!(s.tv >= 329)) fixTpl329(s); if (!(s.tv >= 330)) fixTpl330(s); if (!(s.tv >= 331)) fixTpl331(s); if (!(s.tv >= 332)) fixTpl332(s); if (!(s.tv >= 333)) fixTpl333(s); if (!(s.tv >= 334)) fixTpl334(s); if (!(s.tv >= 335)) fixTpl335(s); if (!(s.tv >= 336)) fixTpl336(s); if (!(s.tv >= 337)) fixTpl337(s); } finally { S = keep; } s.tv = 337; return; }
     const keep = S; S = s;
     try {
       for (const u of s.units) {
@@ -8127,7 +8140,8 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     fixTpl334(s);
     fixTpl335(s);
     fixTpl336(s);
-    s.tv = 336;
+    fixTpl337(s);
+    s.tv = 337;
   }
   function loadConfig(d, keepPanels) {
     if (!d || !Array.isArray(d.units)) throw new Error("缺少 units 数组");
@@ -8591,7 +8605,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const noPanel = !isLv && dsm[0] && (u[dsm[0]] == null || u[dsm[0]] === "");   // 没填面板：按基础值算，偏低
     const N = rec && rec.eAll && rec.eAll.ord && rec.eAll.ord.length ? rec.eAll.ord.length : enemyCount();   // 当时在场的敌人（开了敌人掉血时会有打死 / 还没登场的）
     const nAll = e.tg === 3 ? N : 1;                       // 群攻打所有敌人
-    const nAdj = e.tg === 2 ? Math.min(2, Math.max(0, N - 1)) : e.tg === 4 ? N - 1 : 0;   // 扩散：主目标 + 最多 2 个相邻；4 = 主目标 + 其他全部
+    const nAdj = e.tg === 2 ? (rec && rec.eAll && rec.eAll.na != null ? rec.eAll.na : Math.min(2, Math.max(0, N - 1))) : e.tg === 4 ? N - 1 : 0;   // 扩散：主目标 + 最多 2 个相邻；4 = 主目标 + 其他全部
     { const ml = e.dot || e.brk || !(num(e.v) > 0) ? 0 : D("mlt"); if (ml) e = Object.assign({}, e, { v: num(e.v) + ml / 100 }); }
     const SPKw = rec && rec.wx ? S.units.find(x => x.kind === "ally" && !x.sm && tidOf(x) === "1501") : null, AHw = SPKw ? S.units.find(x => x.kind === "ally" && !x.sm && tidOf(x) === "1511") : null, spkT2 = !!(AHw && num(AHw.eid) >= 2);   // 火花固有行迹兔子戏法（升格期间，阿哈 2 魂第 2 档，tv 214）
     if (tidOf(u) === "1205" && e.key === "b2" && num(u.eid) >= 1 && rec && num(rec.lost) > 0 && num(rec.lhm) > 0 && num(e.v) > 0) e = Object.assign({}, e, { v: num(e.v) + 1.5 * num(rec.lost) / num(rec.lhm) });   // 刃 1 魂：强化普攻主目标 + 累计已损失生命值 150%（tv 243）
@@ -9827,7 +9841,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     u.spd = num(b.dataset.hset); renderEditor(); update();
   });
   syncInfoRows(S);   // 说明行每次载入都补（不升版本号）
-  if (!(S.tv >= 336)) { migrateTpl(S); lastSaved = JSON.stringify(S); }
+  if (!(S.tv >= 337)) { migrateTpl(S); lastSaved = JSON.stringify(S); }
   { const before = JSON.stringify(S); panelSync(S); if (before === lastSaved) lastSaved = JSON.stringify(S); }
   setPg(pgNow);   // 第一次打开新版：用现在的配置建共享面板，不算一次修改
   renderEditor();

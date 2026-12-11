@@ -365,3 +365,4 @@
 - tv 334（差异清单第 202 批）：渊思寂虑的巨树 2 件 hbup t start + ms → mode over（ovS spd、ovT 门槛 − 0.001、ovP / ovC 0.001 = 达到门槛就给满额），治疗时按当时速度；“速度门槛的治疗加成”以后都这样写。
 - tv 335（差异清单第 203 批）：settleDmg 的 go 里 spill(z0, amt)：随机单体（rnd）和弹射（tg 0）的伤害先打 z0 到 0，剩下的均分给其他在场敌人（最多 6 轮，有 phs 的照收）；tw 分支里主目标那份按 rnd / (v + rnd)（弹射全部）拆出来走 spill。
 - tv 336（用户 2026-12-11 定）：drainOne 普通额外回合（不含银狼无敌玩家）actOf 之后也按 supOv["x"+xn] ?? supAll 用助战技（同正常回合：扣次数、supCast、rec.act = null、supTurn，不回能）；界面每次行动的“助”在额外回合也显示（只排除 a.ult）。
+- tv 337（用户 2026-12-11 定）：**主目标不再是第一个敌人卡**。simulate 里 `ENo()` = 在场敌人排成 [主目标, 左右相邻（卡片顺序里在场的邻居）, 其余按远近]，`.na` = 相邻个数；`mainEn()` = ENo()[0]。主目标 = `S.dg.mt`（伤害设置“主目标：第 N 个敌人”，按全部敌人卡的位置）、空 = 在场敌人中间那个（偶数取左中），被消灭换离它最近的在场敌人。efirst / eadj / erest、edbSnap 默认、edbAll（多存 na）、hitEns、toughHit、jdHit、settleDmg、simulate 里所有“第一个在场敌人”都改用它；dmgCalc 扩散相邻数用 rec.eAll.na。以后新代码要“主目标”一律用 mainEn()，不要写 U.find(敌人 && !gone)。
