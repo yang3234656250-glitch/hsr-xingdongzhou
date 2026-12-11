@@ -91,7 +91,7 @@ class Fix:
         TV = self.TV
         self.put('DB', self.DB); self.put('DMG', self.DMG); self.put('XR', self.XR)
         s = self.s
-        a = re.search(rf'  // tv {TV - 1}：', s); assert a
+        a = re.search(rf'(?m)^  // tv {TV - 1}：', s); assert a   # 只认行首的版本注释（以前会匹配到 energyMode 行尾的注释，把它截断）
         s = s[:a.start()] + (f'  // tv {TV}：{title}（tools/fix{TV}.py）\n'
             f'  const TPLFIX{TV} = ' + json.dumps(self.FIX, ensure_ascii=False) + ';\n'
             f'  function fixTpl{TV}(s) {{ const keep = S; S = s; try {{ fixTpl(s, TPLFIX{TV}); }} finally {{ S = keep; }} }}\n') + s[a.start():]

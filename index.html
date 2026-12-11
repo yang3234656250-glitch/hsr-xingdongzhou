@@ -2039,7 +2039,8 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
   const panelER = v => { const n = num(v, 100); return n < 100 ? n + 100 : n; };
   // 回能 effects: "er" scales with the target's 充能效率, "fixed" does not; older effects without a choice scale only on self
   const energyUsesER = (eff, onSelf) => eff.mode === "fixed" ? false : true;   // 用户定（tv 290）：非“固定恢复”的能量都乘接受者的充能效率
-  const energyMode = e => e.mode === "er" || e.mode === "fixed" || e.mode === "full" ? e.mode : "er";   // tv 330：差异清单第 198 批（亚空异容所 / 奇想蕉乐园 / 能量上限超出部分按 eTop）（tools/fix330.py）
+  const energyMode = e => e.mode === "er" || e.mode === "fixed" || e.mode === "full" ? e.mode : "er";   // 能量恢复：只有 mode fixed 不乘充能效率，没写方式的一律按接受者的充能效率（tv 290）
+  // tv 330：差异清单第 198 批（亚空异容所 / 奇想蕉乐园 / 能量上限超出部分按 eTop）（tools/fix330.py）
   const TPLFIX330 = {};
   function fixTpl330(s) { const keep = S; S = s; try { fixTpl(s, TPLFIX330);  for (const u of s.units) { if (!(u.kind === "ally" && !u.sm)) continue; if (![318, 330].includes(+u.rP)) continue; const K = [["rP", "2件：装备者速度 ≥145 时，进入战斗后我方全体击破特攻提高 18%（不叠加）", ["2件：装备者速度 ≥145 时，进入战斗后我方全体击破特攻提高 18%（无法叠加：几个人穿也只算一份）"]], ["rP", "2件：存在装备者召唤的目标时暴击伤害额外提高 32%", ["2件：存在装备者召唤的目标时暴击伤害额外提高 32%（战斗开始时已在场或之后登场都算；倒计时不算）"]], ["rP", "2件：召唤物离场，额外暴伤取消", ["2件：装备者召唤的目标都离场时，额外暴伤取消"]]], off = K.filter(([q, n]) => (u.effects || []).some(e => e.eq === q && e.note === n && e.off)); applyEquip(u); for (const [q, n, M] of off) for (const m of M) { const z = u.effects.find(e => e.eq === q && e.note === m); if (z) z.off = true; } } } finally { S = keep; } }
   // tv 329：差异清单第 197 批（翁法罗斯 / 千星荟萃之城 / 朋克洛德 / 坠星启航地）（tools/fix329.py）
