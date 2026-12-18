@@ -711,7 +711,7 @@ button.tn:hover i{ transform:scale(1.06); box-shadow:0 0 0 4px rgba(8,13,26,.9),
 .pgtabs button[aria-selected="true"]{ background:var(--accent); border-color:var(--accent); color:#000; }
 .roster{ display:none; }
 body[data-pg="ros"] .roster{ display:block; }
-body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; }
+body[data-pg="ros"] .main{ display:none !important; }
 .ros-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
 .ros-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; }
 .ros-card{ border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:7px; background:rgba(255,255,255,.02); min-width:0; }
@@ -726,6 +726,216 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
 .ros-stats label{ display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px; }
 .ros-stats input{ width:100% !important; }
 @media (max-width: 520px){ .ros-grid{ grid-template-columns:1fr; } }
+/* 星轨界面：背景星图、暖金焦点与浅色主操作 */
+:root, :root[data-theme], :root:not([data-theme="light"]) {
+  --bg:#101424; --panel:#191f31; --panel-2:#252c41; --fg:#f7f6f3; --muted:#bbc2d2;
+  --line:#b6c1df33; --line-2:#e4ddcc59; --gold:#f3d89e;
+  --accent:var(--gold); --accent-soft:#e4c18221; --band:#99b2ee0d;
+  --f-body:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;
+  --f-display:var(--f-body); --f-num:"Bahnschrift","Arial",sans-serif;
+}
+body {
+  min-height:100vh; padding-top:14px;
+  background:radial-gradient(ellipse at 78% -10%,#66749b77,transparent 46%),
+    radial-gradient(ellipse at 4% 12%,#35588988,transparent 46%),
+    linear-gradient(140deg,#111628,#202742 44%,#101423 78%) fixed;
+  background-attachment:fixed;
+}
+body::before {
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22460%22%20fill%3D%22%23fff%22%3E%3Cpath%20opacity%3D%220.4%22%20d%3D%22M7%20328h2v2h-2ZM157%20234h2v2h-2ZM713%2061h2v2h-2ZM169%2013h2v2h-2ZM122%20129h2v2h-2ZM651%20390h2v2h-2ZM757%20202h2v2h-2ZM120%20437h2v2h-2ZM548%20150h2v2h-2ZM630%2088h2v2h-2ZM69%20186h2v2h-2ZM693%20447h2v2h-2ZM433%2064h2v2h-2ZM616%20221h2v2h-2ZM504%20344h2v2h-2ZM729%2087h2v2h-2ZM211%20154h2v2h-2ZM239%2062h2v2h-2ZM50%20199h2v2h-2ZM237%20153h2v2h-2ZM484%20331h2v2h-2ZM197%20234h2v2h-2ZM604%20429h2v2h-2ZM600%2086h2v2h-2ZM288%20360h2v2h-2ZM385%20128h2v2h-2ZM643%2015h2v2h-2ZM398%20132h2v2h-2ZM738%2046h2v2h-2ZM464%20135h2v2h-2ZM167%20168h2v2h-2ZM732%20160h2v2h-2ZM768%2086h2v2h-2ZM302%20184h2v2h-2ZM183%20126h2v2h-2ZM174%2010h2v2h-2ZM541%20439h2v2h-2ZM782%20122h2v2h-2ZM144%2061h2v2h-2ZM777%20273h2v2h-2ZM6%20389h2v2h-2ZM631%20412h2v2h-2ZM171%2059h2v2h-2ZM273%2038h2v2h-2ZM666%20161h2v2h-2ZM341%20232h2v2h-2ZM10%209h2v2h-2ZM413%20222h2v2h-2ZM359%2066h2v2h-2ZM269%20205h2v2h-2ZM215%20144h2v2h-2ZM588%20386h2v2h-2ZM340%20290h2v2h-2ZM263%20443h2v2h-2ZM324%20246h2v2h-2ZM415%20444h2v2h-2ZM388%206h2v2h-2ZM562%20137h2v2h-2ZM202%20117h2v2h-2ZM671%20179h2v2h-2ZM383%20418h2v2h-2ZM721%2057h2v2h-2Z%22%2F%3E%3Cpath%20opacity%3D%220.8%22%20d%3D%22M97%20168h1v1h-1ZM199%20207h1v1h-1ZM503%20405h1v1h-1ZM693%20416h1v1h-1ZM322%20347h1v1h-1ZM413%2047h1v1h-1ZM733%20253h1v1h-1ZM266%20167h1v1h-1ZM173%20243h1v1h-1ZM760%20336h1v1h-1ZM762%20205h1v1h-1ZM660%20272h1v1h-1ZM117%20242h1v1h-1ZM113%20117h1v1h-1ZM53%20151h1v1h-1ZM332%2023h1v1h-1ZM216%20308h1v1h-1ZM584%20241h1v1h-1ZM675%20399h1v1h-1ZM458%20175h1v1h-1ZM455%20141h1v1h-1ZM639%20402h1v1h-1ZM116%20413h1v1h-1ZM494%20213h1v1h-1ZM666%20444h1v1h-1ZM369%20153h1v1h-1ZM339%20363h1v1h-1ZM410%20229h1v1h-1ZM444%20270h1v1h-1ZM243%20168h1v1h-1ZM635%207h1v1h-1ZM192%20226h1v1h-1ZM430%20442h1v1h-1ZM259%20361h1v1h-1ZM257%20408h1v1h-1ZM214%20272h1v1h-1ZM252%2044h1v1h-1ZM540%2031h1v1h-1ZM62%2035h1v1h-1ZM98%20109h1v1h-1ZM71%20172h1v1h-1ZM244%20165h1v1h-1ZM192%2021h1v1h-1ZM138%20327h1v1h-1ZM709%20176h1v1h-1ZM414%2060h1v1h-1ZM651%20172h1v1h-1ZM794%20347h1v1h-1ZM464%20249h1v1h-1ZM735%20312h1v1h-1ZM363%20300h1v1h-1ZM510%20442h1v1h-1ZM215%20372h1v1h-1ZM397%20355h1v1h-1ZM220%2021h1v1h-1ZM9%20356h1v1h-1ZM77%20317h1v1h-1ZM282%20196h1v1h-1ZM174%20361h1v1h-1ZM159%20276h1v1h-1ZM224%20397h1v1h-1ZM584%20178h1v1h-1Z%22%2F%3E%3Cpath%20opacity%3D%220.5%22%20d%3D%22M327%2066h1v1h-1ZM147%20123h1v1h-1ZM441%20297h1v1h-1ZM314%2073h1v1h-1ZM94%20241h1v1h-1ZM786%20272h1v1h-1ZM79%20125h1v1h-1ZM442%20310h1v1h-1ZM581%2063h1v1h-1ZM466%20224h1v1h-1ZM384%20194h1v1h-1ZM441%2076h1v1h-1ZM586%20140h1v1h-1ZM33%20352h1v1h-1ZM490%20329h1v1h-1ZM465%2099h1v1h-1ZM462%20191h1v1h-1ZM740%20423h1v1h-1ZM561%20254h1v1h-1ZM170%20112h1v1h-1ZM404%20191h1v1h-1ZM134%20288h1v1h-1ZM287%20302h1v1h-1ZM437%20315h1v1h-1ZM212%20310h1v1h-1ZM158%2014h1v1h-1ZM215%20178h1v1h-1ZM159%20137h1v1h-1ZM41%20300h1v1h-1ZM445%20126h1v1h-1ZM282%20213h1v1h-1ZM239%20402h1v1h-1ZM227%20260h1v1h-1ZM447%20140h1v1h-1ZM163%20375h1v1h-1ZM454%20357h1v1h-1ZM484%2078h1v1h-1ZM145%20199h1v1h-1ZM693%20282h1v1h-1ZM671%20278h1v1h-1ZM369%2057h1v1h-1ZM140%20366h1v1h-1ZM551%20430h1v1h-1ZM574%2061h1v1h-1ZM279%20288h1v1h-1ZM528%20310h1v1h-1ZM699%20105h1v1h-1ZM170%2023h1v1h-1ZM536%20146h1v1h-1ZM108%20419h1v1h-1ZM93%2028h1v1h-1ZM146%20330h1v1h-1ZM284%20408h1v1h-1ZM735%20192h1v1h-1ZM297%20376h1v1h-1ZM476%20401h1v1h-1ZM345%20235h1v1h-1ZM646%2085h1v1h-1ZM742%2090h1v1h-1ZM414%20436h1v1h-1ZM411%20398h1v1h-1ZM475%20289h1v1h-1Z%22%2F%3E%3Cpath%20opacity%3D%220.75%22%20d%3D%22M609%20303l1%205%204%201-4%201-1%205-1-5-4-1%204-1ZM436%20228l1%205%204%201-4%201-1%205-1-5-4-1%204-1ZM608%20391l1%205%204%201-4%201-1%205-1-5-4-1%204-1ZM709%2012l1%205%204%201-4%201-1%205-1-5-4-1%204-1ZM355%2047l1%205%204%201-4%201-1%205-1-5-4-1%204-1ZM331%20302l1%205%204%201-4%201-1%205-1-5-4-1%204-1Z%22%2F%3E%3C%2Fsvg%3E");
+  background-size:800px 460px; opacity:.85;
+}
+body::after {
+  content:""; position:fixed; pointer-events:none; width:130vw; height:45vh;
+  top:-18vh; left:-18vw; border:1px solid #e8dfbe59; border-radius:50%;
+  box-shadow:0 10px 24px #a0cbff14,0 8px 0 -8px #f4e3bf29;
+  transform:rotate(-12deg);
+}
+.wrap { gap:16px; max-width:1580px }
+header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0; gap:14px; }
+header::after,.section::before { content:none }
+.brand,.head-tools,.pgtabs button,#params-toggle,.sync-state {display:flex;align-items:center}
+.brand {gap:12px}
+.compass {width:54px;color:var(--gold);filter:drop-shadow(0 0 9px #e6debf55)}
+h1 {font-size:26px;letter-spacing:.08em;line-height:1.32;text-shadow:0 2px 6px #0006}
+h1 small {display:block;color:var(--gold);font-size:12px; letter-spacing:.13em; margin:0 0 2px}
+.pgtabs {gap:4px;margin:0;padding:4px;background:#0d1222a8;border:1px solid #dfe3ef30;border-radius:28px}
+.pgtabs button {justify-content:center; gap:8px; border:none; width:128px; height:37px; background:none; color:#d5d9e3; font-size:16px; letter-spacing:.08em}
+header button svg {width:22px;height:22px}
+.head-tools {justify-content:flex-end;gap:12px}
+.undo-bar {position:relative;margin:0;flex-wrap:nowrap}
+.undo-bar button,#params-toggle {font-size:13px; white-space:nowrap; padding:7px 12px}
+#params-toggle {gap:6px}
+#params-toggle[aria-expanded="true"],#manage-toggle[aria-expanded="true"] {color:var(--gold);border-color:#f3d89e88}
+#undo-msg:not(:empty) {position:absolute;top:100%;right:0;z-index:5;background:var(--panel);padding:4px 8px;white-space:nowrap}
+#params {grid-column:1/-1}
+.globals {border-radius:0; background:linear-gradient(90deg,#0c10209c,#11182d88,#0c102099); border-inline:0; justify-content:space-between; gap:8px 12px; padding:10px 15px}
+.globals label {color:#e0e2e9;font-size:13px}
+.globals input[type=number]{width:60px;color:var(--gold);font-weight:600}
+input[type=range]{accent-color:var(--accent)}
+input[type=number],input[type=text],textarea,select{background:#0b0f1cb3;border-radius:4px; border-color:#cdd5e430; color:#f6f5f2}
+input[type=number]:focus,input[type=text]:focus,textarea:focus,select:focus {border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+option {color:#fff;background:#1a2030}
+button,.file-btn {color:var(--fg);background:#292f42cc;border-color:#c4c7d054}
+button:hover,.file-btn:hover {box-shadow:none;background-color:#ffffff18;color:var(--gold);border-color:var(--gold)}
+button.primary,button.primary:hover,.pgtabs button[aria-selected="true"],.mtabs button[aria-selected="true"] {
+  color:#262630; background:linear-gradient(110deg,#fffefa,#e6e3de);
+  border-color:#fff8e6; box-shadow:inset 0 0 0 2px #f5f3ed,inset 0 0 0 3px #bab5a9; font-weight:700;
+}
+button.primary:hover,.pgtabs button:hover {box-shadow:0 0 0 2px var(--gold)}
+button.ghost,details summary {color:#c9cedd}
+details summary:hover,details[open]>summary,button.ghost:hover {color:var(--gold)}
+.main {gap:16px;grid-template-columns:390px minmax(0,1fr)}
+.section,.unit,.ros-card,.egroup,.effect,.hrow,.hm-res,.pickpop,.tl {
+  border-radius:3px; border-color:var(--line); background:#131929e8;
+  box-shadow:0 6px 16px #04091924;
+}
+.section {gap:12px; padding:16px; background:linear-gradient(115deg,#22293ee8,#101625ef 80%); border-top-color:#e4d7ab6b}
+h2,.ros-head h2 {display:flex;gap:9px;align-items:center;color:#a6acc0;letter-spacing:.14em;font:500 11px var(--f-num)}
+h2 b {display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:.06em;margin:0}
+h2 b::before {content:"";width:10px;height:10px;display:inline-block;margin:0 2px;background:var(--gold);transform:rotate(45deg);border:2px solid #252b3e;outline:1px solid var(--gold);box-sizing:border-box}
+.rail>.section>.section-head:first-child {gap:12px}
+.rail>.section:first-child>.io-row {margin:0;gap:8px}
+.rail>.section:first-child>.io-row label:first-child {flex:1;min-width:0;flex-wrap:nowrap}
+#scheme {flex:1;width:90px}
+#scheme-load,.file-btn {font-size:13px;padding:7px 12px}
+#manage {display:grid;gap:8px}
+#manage-toggle {padding:2px 6px;font-size:13px}
+.sync-state {gap:6px;flex-wrap:wrap}
+.sync-state p {font-size:12px;margin:0;color:var(--muted)}
+.sync-state p:first-child::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c2c8d7;margin:0 7px 2px 0}
+#scheme-msg:empty {display:none}
+#scheme-msg:not(:empty){width:100%;overflow-wrap:anywhere;color:var(--gold)}
+.formation {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%}
+.formation:empty {display:none}
+.formation button {
+  position:relative; isolation:isolate;overflow:hidden;padding:0;aspect-ratio: .74;
+  border-radius:2px 14px 2px 2px; border:1px solid #fff4; border-bottom:3px solid var(--unit-color);
+  background:linear-gradient(155deg,#262d40,color-mix(in srgb,var(--unit-color) 76%,#d1c5af));
+}
+.formation img {width:100%;height:100%;object-fit:cover;object-position:50% 5%;transition:transform .18s}
+.formation button:hover {outline:2px solid #fff;outline-offset:1px}
+.formation button:hover img{transform:scale(1.05)}
+.formation b {font-size:32px;text-shadow:0 2px 12px #fff5}
+.formation span {position:absolute;inset:auto 0 0;color:white;background:linear-gradient(transparent,#10131eee);text-shadow:0 1px 3px #000;padding:18px 3px 4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+.rail .section-head>.row {gap:5px}
+.rail .section-head>.row button {padding:5px 6px;font-size:12px}
+.unit,.unit-head,.ros-card {border-radius:3px 15px 3px 3px}
+.unit,.ros-card {background:#151b2b}
+.unit:focus-within,.ros-card.inteam{border-color:#d5bd85aa}
+.unit {scroll-margin-top:65px}
+.unit-head .portrait,.ros-top img.rimg {border-radius:2px 14px 2px 2px;border-color:#fff7}
+.unit-head .spd-big i,.unit .sec-t,.ta.fixed b,.ta.ov {color:var(--gold)}
+.unit-head {border-color:var(--line)}
+.ros-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr));gap:16px}
+.ros-card {padding:14px;gap:10px;min-width:0}
+.ros-top {margin:-14px -14px 0;padding:12px 14px;background:linear-gradient(100deg,#b8976240,transparent);border-bottom:1px solid var(--line)}
+.ros-top img.rimg {width:74px;height:86px;background:#a58a61}
+.ros-top .rn {font-size:19px;color:var(--gold)}
+.ros-stats label {gap:4px}
+.ros-stats {gap:10px}
+.stage>.section>.section-head {justify-content:flex-start;gap:10px}
+.stage>.section>.section-head>.ult-pick {margin-left:auto}
+.legend {width:100%;gap:8px 16px}
+.legend #dmg-toggle {margin-left:auto}
+.av-info {position:relative}
+.av-info summary {list-style:none;border:1px solid #ddd7;border-radius:50%;text-align:center;line-height:17px;width:19px;cursor:pointer}
+.av-info .formula {position:absolute;z-index:5;left:-125px;width:min(295px,80vw);padding:12px;line-height:2;background:#181f30;border:1px solid var(--line-2);box-shadow:0 10px 24px #0007}
+.av-info code {background:var(--accent-soft);color:var(--gold);white-space:nowrap}
+.tl {background:#0d1221cc;box-shadow:none;grid-template-columns:150px minmax(0,1fr)}
+.tl-labels {background:linear-gradient(110deg,#2c344a,#191e31);border-color:#ddd3}
+.tl-labels div {border-bottom:1px solid var(--line);gap:10px}
+.tl-labels div:first-child,.tl-labels .sp {color:var(--gold)}
+.tl-labels .ava {width:37px;height:37px;object-position:50% 13%;background:#46485a}
+.tl-labels .nm {font-size:14px;font-weight:600}
+.tl-labels .ln {gap:4px}
+.tl-labels .ln .sp {font-size:12px;color:#c7cddd;white-space:normal;line-height:1.2}
+.tl-labels .ln:has(.sp) {overflow-wrap:anywhere}
+.tl-labels div:not(:has(.ln)) .dot {margin:0 4px}
+.tl-labels div:not(:has(.ln)) {font-size:12px;gap:6px;white-space:normal}
+.tl-labels .sp {font-variant-numeric:tabular-nums}
+.ros-head+.hint {margin:0 0 16px}
+input::placeholder {color:#a7afc1}
+.tr-sum-t {color:var(--gold)}
+.tn.on i {box-shadow:0 0 0 4px #0e1324,0 0 0 6px #f4d89e88,0 0 22px #efc98b66}
+button.tn:hover i {box-shadow:0 0 0 4px #0e1324,0 0 18px #f4d89e66}
+.tl-labels .dot {margin:0 13px;transform:rotate(45deg);border-radius:0;box-shadow:0 0 0 2px #1f2538,0 0 0 3px #fff5}
+.tl-scroll {scrollbar-color:#d2c49f50 #101727}
+#tl-svg {font-family:var(--f-num)}
+#tl-svg g:is([data-mv],[data-ultkey]):hover {filter:brightness(1.3)}
+th {color:var(--gold);background:#fff1;border-color:#ccc4}
+tbody tr:hover td {background:#ffe5a70d}
+*::-webkit-scrollbar-thumb {background:#888c9b;border-color:#1113}
+::selection {background:#89744b;color:#fff}
+@media(max-width:1220px){
+  .main {grid-template-columns:360px minmax(0,1fr)}
+  .stage>.section>.section-head>.ult-pick {width:100%}
+  .globals {justify-content:flex-start}
+  .globals input[type=range]{width:92px}
+  .tl {grid-template-columns:130px minmax(0,1fr)}
+  .tl-labels .ava {width:30px;height:30px}
+}
+@media(max-width:920px){
+  body {padding:10px max(10px,env(safe-area-inset-right)) 30px max(10px,env(safe-area-inset-left))}
+  .wrap {gap:10px}
+  header {grid-template-columns:1fr auto;gap:10px}
+  .compass {width:40px}
+  .brand {gap:6px}
+  h1 {font-size:20px}
+  h1 small {font-size:10px;letter-spacing:.04em}
+  .pgtabs {display:none}
+  .pgtabs button {height:30px;font-size:14px;width:105px}
+  .main {grid-template-columns:minmax(0,1fr)}
+  .section {padding:12px;gap:10px}
+  .mtabs {margin:0; padding:5px 0; background:#131a2df5}
+  .mtabs button {border-radius:0;border:none;background:none;padding:6px 0}
+  .mtabs button[aria-selected=true]{background:linear-gradient(0deg,#edcd902e,transparent);box-shadow:inset 0 -2px var(--gold);color:var(--gold)}
+  .mtabs .mt-undo {padding:4px 10px}
+  .head-tools {gap:6px}
+  .undo-bar button,#params-toggle {padding:5px 8px;font-size:12px}
+  .globals {padding:8px;gap:6px 12px}
+  .formation {max-width:390px}
+  .legend {gap:5px 10px}
+  .legend #dmg-toggle {margin-left:0}
+  .qspd {gap:5px 8px}
+  .qspd input[type=number]{width:60px;padding:4px;font-size:13px}
+  .tl {grid-template-columns:110px minmax(0,1fr)}
+  .tl-labels div {gap:6px;padding:0 6px}
+  .tl-labels .ln .sp {font-size:10px}
+  .tl-labels .nm {font-size:12px}
+  .tl-labels .dot {margin:0 8px}
+  .tl-labels .ava {width:26px;height:26px}
+}
+@media(max-width:540px){
+  .undo-bar button {font-size:0;width:30px;height:30px;padding:0}
+  .undo-bar button::before {content:"↶";font:18px Arial}
+  .undo-bar button[data-undo="1"]::before {content:"↷"}
+  .stage>.section>.section-head {gap:7px}
+  .stage>.section {padding:10px}
+  .stage>.section .ult-pick select {padding:4px;max-width:175px}
+  .stage>.section .ult-pick {gap:5px}
+  .legend {font-size:11px}
+  .globals label {font-size:12px}
+  .rail .section {padding:10px}
+  .ros-card {padding:10px}
+  .ros-top {margin:-10px -10px 0;padding:10px}
+}
+
+.sec-t em,.tr-sec h4 em {color:#b4bacc}
+.unit .stat-row>label input[type=number],.unit .dmg-row>label input[type=number]{width:min(72px,48%) !important}
+.unit .stat-row>label,.unit .dmg-row>label {gap:2px;font-size:12px}
+.unit .stat-row>label input::placeholder,.unit .dmg-row>label input::placeholder{color:#a7adbc}
+.tr-sheet,.dmg-set .dmg-pop,.pickpop {border-radius:4px 18px 4px 4px;background:linear-gradient(120deg,#252c41,#111627);border-color:#cfbd9466}
+.tr-sheet::before,.tr-sec h4::after,.sec-t::after {background:linear-gradient(90deg,#f3d89e66,transparent)}
+.tr-sec h4,.tr-tag,.tr-meta b {color:var(--gold)}
+.tr-skill.on,.tr-skill:hover,.ta.ov,.pickitem.on {background:var(--accent-soft);box-shadow:none}
+.formation button:focus-visible {outline-color:white}
+@media(max-width:540px){
+  .rail .section-head>.row {gap:4px}
+  .rail .section-head>.row button {padding:6px 4px}
+  .unit .stat-row,.unit .dmg-row {column-gap:8px}
+}
+
 </style>
 
 <!-- 校对记录（每日任务按此挑选最久未校对的项目）
@@ -1185,13 +1395,13 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
 -->
 <div class="wrap">
   <header>
-    <div>
-      <h1>星铁行动轴<small>行动值 · 速度档位模拟</small></h1>
-      <p class="formula">单次行动值 <code>AV = 10000 ÷ 速度</code>　拉条 X% 即减少 <code>X% × 10000</code> 行动距离　变速时剩余距离不变</p>
-      <p class="formula" id="cloud" aria-live="polite">配置：只存在本机</p>
-      <p class="hint" style="margin:4px 0 0"><button type="button" id="cloud-login" hidden>用谷歌账号登录，同步到云端</button> <button type="button" id="cloud-logout" class="ghost" hidden>退出登录</button></p>
+    <div class="brand"><svg class="compass" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="22" stroke-dasharray="30 4.56"/><path d="M32 1L39 25 63 32 39 39 32 63 25 39 1 32 25 25Z" fill="currentColor" stroke="none"/><path d="M32 17L36 28 47 32 36 36 32 47 28 36 17 32 28 28Z" fill="#192139" stroke="none"/><ellipse cx="32" cy="32" rx="35" ry="10" transform="rotate(-36 32 32)" stroke-width="1.8"/><circle cx="32" cy="32" r="3" fill="white"/></svg><h1><small>行动值 · 速度档位模拟</small>星铁行动轴</h1></div>
+  <nav class="pgtabs" id="pgtabs" aria-label="切换页面"><button type="button" data-pg="axis"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12H7L12 7 17 12H22M7 12L12 17 17 12M4 6H8M16 18H20M12 2V4M12 20V22"/></svg>行动轴</button><button type="button" data-pg="ros"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20v-1a7 5 0 0 1 14 0v1ZM18 4h4m-2-2v4"/></svg>角色</button></nav>
+    <div class="head-tools">
       <div class="undo-bar"><button type="button" data-undo="-1" disabled title="撤销（Ctrl+Z）">↶ 撤销</button><button type="button" data-undo="1" disabled title="重做（Ctrl+Shift+Z）">↷ 重做</button><span class="hint" id="undo-msg" aria-live="polite"></span></div>
+      <button type="button" id="params-toggle" aria-controls="params" title="轮次、战技点、生命与缩放"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6H7M11 6H21M3 12H14M18 12H21M3 18H6M10 18H21M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>参数</button>
     </div>
+    <div id="params">
     <div class="globals">
       <label for="g-cycles">显示轮次 <input type="number" id="g-cycles" min="1" max="30" step="1"></label>
       <label for="g-c0">首轮 AV <input type="number" id="g-c0" min="1" step="1"></label>
@@ -1201,30 +1411,33 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
       <label for="g-hpmx" title="生命上限提高 / 降低时，当前生命值怎么变（游戏里没写，默认按比例）">生命上限变化 <select id="g-hpmx"><option value="">当前生命按比例</option><option value="keep">当前生命不变</option></select></label>
       <label for="g-zoom">缩放 <input type="range" id="g-zoom" min="0.8" max="10" step="0.1"></label>
     </div>
+    </div>
   </header>
-
-  <nav class="pgtabs" id="pgtabs" aria-label="切换页面"><button type="button" data-pg="axis">行动轴</button><button type="button" data-pg="ros">角色</button></nav>
-  <section class="section roster" id="roster" aria-label="角色"></section>
 
   <nav class="mtabs" id="mtabs" role="tablist" aria-label="切换显示内容">
     <button type="button" role="tab" data-mt="tl">行动轴</button>
     <button type="button" role="tab" data-mt="tab">表格</button>
     <button type="button" role="tab" data-mt="set">设置</button>
+    <button type="button" role="tab" id="mt-ros">角色</button>
     <button type="button" class="mt-undo" data-undo="-1" disabled aria-label="撤销">↶</button>
   </nav>
+
+  <section class="section roster" id="roster" aria-label="角色"></section>
 
   <div class="main">
     <aside class="rail">
       <section class="section">
         <div class="section-head">
           <h2><b>方案</b>Setups</h2>
+          <button type="button" class="ghost" id="manage-toggle" aria-controls="manage" aria-expanded="false">保存与管理 ▾</button>
         </div>
         <div class="io-row">
           <label for="scheme" class="ult-pick">载入 <select id="scheme"></select></label>
-          <button id="scheme-load">载入方案</button>
+          <button id="scheme-load" class="primary">载入方案</button>
           <label class="ult-pick file-btn" for="io-file">从文件导入 <input type="file" id="io-file" accept=".json,application/json"></label>
           <span class="io-msg" id="scheme-msg"></span>
         </div>
+        <div id="manage" hidden>
         <div class="io-row">
           <input type="text" id="save-name" placeholder="方案名称" aria-label="方案名称" style="width:120px">
           <button id="scheme-save">保存当前方案</button>
@@ -1248,17 +1461,23 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
           <p class="hint">每次打开页面后第一次修改前、载入方案 / 导入 / 恢复之前、被另一台设备的配置替换之前，都会自动存一份（同一台设备 10 分钟内的连续修改只存一次）。云端保留最近 30 份，手机和电脑共用；没有云端时只存在本机。</p>
         </details>
         <p class="hint">当前设置会自动保存（本机和云端）；“保存当前方案”存成可随时载入的命名方案（同名覆盖，会同步到云端，手机和电脑共用），“下载为文件”可备份或发给别人。载入会替换当前的全部设置。</p>
+        </div>
+        <div class="sync-state">
+      <p class="formula" id="cloud" aria-live="polite">配置：只存在本机</p>
+      <p class="hint" style="margin:4px 0 0"><button type="button" id="cloud-login" hidden>用谷歌账号登录，同步到云端</button> <button type="button" id="cloud-logout" class="ghost" hidden>退出登录</button></p>
+        </div>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <h2><b>单位</b>Units</h2>
+          <h2><b>队伍编成</b>Formation</h2>
+          <div class="formation" id="formation" aria-label="跳转到角色设置"></div>
           <div class="row">
             <button id="add-ally">+ 角色</button>
             <button id="add-enemy">+ 敌人</button>
             <button id="stg-open" class="ghost" aria-expanded="false">按关卡放敌人</button>
-            <button id="fold-cards" class="ghost" title="折叠所有角色卡">全部折叠</button>
-            <button id="open-cards" class="ghost" title="展开所有角色卡">全部展开</button>
+            <button id="fold-cards" class="ghost" title="折叠所有角色卡">全折叠</button>
+            <button id="open-cards" class="ghost" title="展开所有角色卡">全展开</button>
           </div>
         </div>
         <div id="stg-box" class="stg-pick" hidden>
@@ -1339,6 +1558,7 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
         <details id="changelog">
           <summary>更新日志</summary>
           <ul class="hint" style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+<li><b>2026-12-18 · 界面更新</b> 根据游戏编队与角色界面的布局调整导航、配色和行动轴标记。点队伍头像可定位角色卡，方案保存、对比和历史移至「保存与管理」，手机上点「参数」展开轮次、战技点和缩放。沿用原有配置，模拟规则不变。</li>
 <li><b>2026-12-18（差异清单第 211 批）：tv 349（tools/fix349.py）</b>。① <b>瓦尔特</b>【强化版】终结技原文“<b>施放终结技后</b>使敌方全体陷入【失重】”（官方技能配置也是先伤害后挂）：【失重】改成在这次终结技的攻击结算完才挂上。这次终结技自己不再吃【失重】的防御降低 40%、1 魂附加伤害、4 魂抗性降低，也不再触发“【失重】的敌人受到攻击时行动延后 4%”和行迹惩戒的叠层——<b>影响行动轴</b>：瓦尔特开大那一下敌人少被推 4%，敌人会早一点行动。② <b>停云</b>战技【赐福】的目标改成卡片“每次战技目标”（以前固定一个队友；老存档原来的目标记成第 1 次，不变）；天赋紫电扶摇的附加伤害改按原文“<b>获得【赐福】的目标</b>”造成：停云还没施放战技、【赐福】已经结束时不算，伤害的攻击力 / 暴击 / 增伤用【赐福】持有者的卡片（以前一直算、按停云的暴击）。只影响伤害。③ <b>雪衣</b>天赋追加攻击回能 2 → 6：官方 AvatarSkillConfig 121404 的 SPBase 是 2，追加攻击是 3 次弹射、每次都回（技能配置 Avatar_Xueyi_00_PassiveAtk_Insert02 的 SPHitRatio 1，和砂金、大丽花的写法一样）。<b>影响能量</b>：雪衣开大更快；老卡片的“追击回能”还是 2 的自动改成 6。④ <b>桂乃芬</b>：去掉战技 / 缘竿另挂的【灼烧】状态（和灼烧持续伤害是同一个负面效果，以前按负面效果个数算的会多数 1 个，没被战技打到的敌人也算）。影响真理医生“≥3 个负面效果”、银狼 1 魂、海洋为何而歌这类按负面效果个数的判断。⑤ 镜流、三月七（巡猎）模板备注更新（只改文字）。</li>
 <li><b>2026-12-16 白天（差异清单第 210 批）：tv 348（tools/fix348.py）</b>。① <b>瓦尔特 2 魂</b>“触发天赋时恢复 3 点能量”（用户定：每段都回）：官方技能配置也是每段击中减速敌人各触发一次。战技 5 段都打中减速敌人时 +15 能量（以前每次攻击只 +3）；几个敌人里只有一部分减速时，第 1 段看主目标、其余 4 段随机的按在场敌人均分；终结技按“开大前已经减速”的敌人数（原文【失重】是“施放终结技后”才挂，官方配置也是先伤害后禁锢）。天赋的附加伤害用同一个次数。② <b>“持续 N 回合”的状态什么时候减</b>：按官方技能配置确认——有 LifeStepMoment: ModifierPhase1End 标记的是回合<b>开始</b>减 1（藿藿禳命、缇宝 / 风堇 / 爻光 / 阮•梅结界……和页面原来一致），没有的是回合<b>结束</b>减 1；回合结束减的，<b>在自己这个回合里刚获得的，这个回合结束时不减</b>（少数标了 LifeStepImmediately 的例外，比如停云终结技、白露终结技的【生息】）。实测佐证：小米游戏社区《战斗必修》回合行动阶段与BUFF结算机制。<b>罗刹【结界】</b>没有标记，所以是回合结束减、展开的那个回合不算：战技展开的结界能用到之后第 2 个回合结束（以前少 1 个回合）；终结技在回合外展开的和以前一样。符玄【穷观阵】、彦卿【智剑连心】按同一条规则改回原文写的回合数，结果不变。<b>对已有配置</b>：瓦尔特 2 魂能量变多、会更早开大；罗刹战技展开结界的，结界多 1 回合（治疗、1 魂攻击力、4 魂虚弱跟着变长）；自己加过“状态”效果、选“目标回合结束时 −1”并在自己回合里获得的，也会多 1 个回合。</li>
 <li><b>2026-12-16 晚（敌人第 28 批，没改 tv；tools/enemy28.py）</b>。官方数据（DimbreathBot TurnBasedGameData）还没有新一期深渊（混沌回忆 1037、虚构叙事 2028、末日幻影 3023、异相仲裁 11 都已在「按关卡放敌人」），MonsterConfig 仍 2781 条。<b>新敌人 5 个</b>（被召唤的同名不同形态，名字后面写召唤者）：<b>次蛰虫（遮天蔽日的噬星蠹）</b>（802202101，速度 100、韧性 180、弱点物火虚，多天赋 滋补 / 增生）、<b>蚀蛰虫（遮天蔽日的噬星蠹）</b>（802203101，速度 110、韧性 180、弱点物冰虚，多天赋 滋养 / 扰乱）、<b>黑潮斗将（哀歌塞壬）</b>（4033023，速度 160、韧性 300，只有【力拔云石】）、<b>黑日狮鹫（哀歌塞壬）</b>（4033031，速度 140、韧性 300，只有【黑光透射】）、<b>「所有或一无所有」（孤注一掷的掷骰者）</b>（803203301，韧性 90、弱点物冰雷风，【投注】）。噬星蠹【辐裂蛰毒】召唤的改成新的这种蚀蛰虫（原来的「蚀蛰虫」卡勾了“等召唤才登场”的照旧能被召唤）。<b>怪物效果</b>（这次第一次用官方的敌人状态说明表 MonsterStatusConfig 和技能附注表 ExtraEffectConfig，里面写了不少技能原文没写的开始 / 解除条件）：① <b>【弱点无效】= 韧性无法被削减</b>：值日准备中…（合金机铠•帕姆王、含辛茹苦的列车长；状态原文“处于【摩拳擦掌】状态时，自身的韧性无法被削减”）、步入良夜（忆域迷因「何物朝向死亡」（完整）；“【夜幕将临】状态结束前，韧性无法被削减”）施放后到它下一次行动前打不动韧性。② <b>萨姆 / 萨姆（完整）</b>：“进入【次级燃烧】前，萨姆的韧性无法被削减”：第一次施放【DHGDR-次级燃烧】之前打不动韧性。③ <b>召唤物在场时韧性无法被削减</b>（只在开了“我方伤害扣敌人生命值”时算，不然召唤物永远打不掉）：彦卿【剑阵】（施放【燕归来】后，场上还有「飞剑」时；幻象版除外）、飓风大母【海洪胎动】（施放【洪潮浪的分娩】后，场上还有「泡影稚子」时，并且一直施放【雨自初生便落坠】）、芒寒色正的银骑士【骑士之怒】（施放【枪之召唤】后，场上有 4 个「枪尖」时；换成盾 / 授勋就结束）、丰饶玄鹿（幻象）【拱卫】（场上有 4 个建木枝梢时）。④ <b>黑日狮鹫【永夜颁示】</b>：召唤出来的【黑日弓手】（勾了“等召唤才登场”的）“不会主动行动，仅会在召唤自身的【黑日狮鹫】攻击后施放攻击；此时如果处于控制类负面状态或弱点击破状态，则改为解除”，按原文做了（以前会自己跑条行动）。⑤ <b>哀歌塞壬【聆听海的礼赠】</b>：进入【共舞的渴望】后“每次行动时施放【波涛与你相拥】，被弱点击破时解除”（以前只放一次就接着轮出招表）。对已有配置：没放这些敌人的行动顺序完全不变；放了帕姆王 / 列车长 / 何物朝向死亡（完整）/ 萨姆的，击破会推迟到保护结束以后；放了哀歌塞壬的，出招会变。</li>
@@ -1820,6 +2040,7 @@ body[data-pg="ros"] .main, body[data-pg="ros"] .mtabs{ display:none !important; 
       <section class="section">
         <div class="section-head">
           <h2><b>行动轴</b>Timeline</h2>
+          <details class="av-info"><summary aria-label="行动值计算说明" title="行动值计算说明">?</summary>      <p class="formula">单次行动值 <code>AV = 10000 ÷ 速度</code>　拉条 X% 即减少 <code>X% × 10000</code> 行动距离　变速时剩余距离不变</p></details>
           <div class="ult-pick">
             <label for="tl-mode" class="ult-pick">点行动标记 <select id="tl-mode"><option value="ult">安排开大</option><option value="act">切换普攻 / 战技</option></select></label>
             <label for="ult-who" class="ult-pick" id="ult-who-l">安排 <select id="ult-who"></select></label>
@@ -2585,7 +2806,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     return pulled;
   }
   // 角色立绘（StarRailRes 的 character_preview，裁上半身压成小图）：套了模板、或名字对得上的角色才有
-  const chImg = u => { if (u && u.img) return u.img; if (!u || u.kind !== "ally" || u.sm) return ""; const T = tplOf(u); return T && IMG.ch && IMG.ch[T.id] ? IMG.ch[T.id] : ""; };
+  const chImg = u => { if (u && u.img) return u.img; if (!u || u.kind !== "ally" || u.sm) return ""; const T = tplOf(u) || tplIx().nm.get(normName(u.name).replace(/·/g, "•")); return T && IMG.ch && IMG.ch[T.id] ? IMG.ch[T.id] : ""; };
   const avaOrDot = u => (img => img ? `<img class="ava" src="${img}" alt="" style="box-shadow:0 0 0 2px ${esc(u.color)}">` : `<span class="dot" style="background:${esc(u.color)}"></span>`)(chImg(u));
   // 删除单位：连同它的召唤物（模板建的和手动的都算），以及别人身上指向它们的效果、手动事件
   function dropUnit(id) {
@@ -5935,8 +6156,62 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
   // 攻击型秘技（开怪秘技）：进战效果里有秘技伤害，或银狼LV.999（秘技盲盒）；有几个时用 S.opener 选一个触发
   function atkTech(u) { return !!u && u.kind === "ally" && !u.sm && (tidOf(u) === "1506" || (u.effects || []).some(e => !e.off && e.trigger === "start" && e.type === "hitd" && /^秘技/.test(e.note || ""))); }
   function openerId(units) { const L = (units || S.units).filter(atkTech); if (!L.length) return null; return (L.find(u => u.id === S.opener) || L[0]).id; }
+  // 仅控制界面展开状态，不写入方案
+  const narrowScreen = matchMedia("(max-width: 920px)");
+  function showParams(open) {
+    $("params").hidden = !open;
+    $("params-toggle").setAttribute("aria-expanded", String(open));
+  }
+  showParams(!narrowScreen.matches);
+  narrowScreen.addEventListener("change", () => showParams(!narrowScreen.matches));
+  $("params-toggle").onclick = () => showParams($("params").hidden);
+  $("manage-toggle").onclick = () => {
+    const open = $("manage").hidden;
+    $("manage").hidden = !open;
+    $("manage-toggle").setAttribute("aria-expanded", String(open));
+    $("manage-toggle").textContent = open ? "收起管理 ▴" : "保存与管理 ▾";
+  };
+  function renderFormation() {
+    const box = $("formation");
+    let n = 0;
+    S.units.forEach((u, i) => {
+      if (u.kind !== "ally" || u.sm) return;
+      let slot = box.children[n++];
+      if (!slot) {
+        slot = document.createElement("button");
+        slot.type = "button";
+        slot.innerHTML = '<img alt=""><b></b><span></span>';
+        box.append(slot);
+      }
+      const art = chImg(u), img = slot.firstElementChild;
+      slot.dataset.slot = i;
+      slot.style.setProperty("--unit-color", u.color);
+      slot.title = "编辑 " + u.name;
+      img.hidden = !art;
+      if (art && img.getAttribute("src") !== art) img.src = art;
+      slot.children[1].textContent = art ? "" : String(u.name || "?").slice(0, 1);
+      slot.lastElementChild.textContent = u.name || "未命名";
+    });
+    while (box.children.length > n) box.lastElementChild.remove();
+  }
+  $("formation").addEventListener("click", e => {
+    const btn = e.target.closest("[data-slot]");
+    if (!btn) return;
+    const i = Number(btn.dataset.slot), u = S.units[i];
+    if (!u) return;
+    if (FOLD["c:" + u.id]) {
+      FOLD["c:" + u.id] = false;
+      saveFold();
+      renderEditor();
+    }
+    const card = $("units").children[i];
+    card.scrollIntoView({block:"start"});
+    card.querySelector('[data-f="name"]')?.focus({preventScroll:true});
+  });
+
   function renderEditor() {
     renderUltOrder();
+    renderFormation();
     const actMode = S.tlMode === "act";
     $("tl-mode").value = actMode ? "act" : "ult";
     $("ult-who-l").hidden = actMode; $("ult-mode-l").hidden = actMode;
@@ -6476,7 +6751,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     (kids["-"] || []).forEach((j, q) => {   // 直接接在核心技能上的：放在天赋 / 秘技两侧，再往下长
       const side = q % 2 ? 1 : -1, row = Math.floor(q / 2); P["r" + j] = [50 + side * 22, 45.25 + row * 13.5]; P["s" + j] = P["r" + j]; links.push(["talent", "s" + j]);
       let layer = (kids[String(j)] || []).map(c => [c, j]), dep = 1;
-      while (layer.length && dep < 5) { const nx = []; layer.forEach(([c, pj], q2) => { P["s" + c] = [cl(P["r" + j][0] + side * 5 * dep + (q2 - (layer.length - 1) / 2) * 14), P["r" + j][1] + 13.5 * dep]; links.push(["s" + pj, "s" + c]); for (const g of kids[String(c)] || []) nx.push([g, c]); }); layer = nx; dep++; }
+      while (layer.length && dep < 5) { const nx = []; layer.forEach(([c, pj], q2) => { P["s" + c] = [cl(P["r" + j][0] + side * 5 * dep + (q2 - (layer.length - 1) / 2) * 14), P["r" + j][1] + 16 * dep]; links.push(["s" + pj, "s" + c]); for (const g of kids[String(c)] || []) nx.push([g, c]); }); layer = nx; dep++; }
     });
     return { P, links, ab, st, tops };
   }
@@ -6638,6 +6913,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     pgNow = k === "ros" ? "ros" : "axis"; document.body.dataset.pg = pgNow;
     document.querySelectorAll("#pgtabs [data-pg]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.pg === pgNow)));
     try { localStorage.setItem(PG_KEY, pgNow); } catch (e) {}
+    syncMobileTabs();
     if (pgNow === "ros") renderRoster(); else { paint.tl = paint.tab = true; paint(); }
   };
   const rosTpl = k => DB.chars.find(c => "t" + c.id === k);
@@ -6652,7 +6928,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const nf = (k, f, v, ph, lab, step) => `<label>${lab}<input type="number" step="${step || "any"}" data-rs="${esc(k)}" data-rf="${f}" value="${v ?? ""}" placeholder="${ph ?? ""}" aria-label="${lab}"></label>`;
     let h = `<div class="ros-head"><h2 style="margin:0"><b>角色</b>Characters</h2>
       <label for="ros-add">添加角色 <select id="ros-add"><option value="">（选一个）</option>${free.map(c => `<option value="${c.id}">${esc(c.path)} · ${esc(c.name)}</option>`).join("")}</select></label></div>
-      <p class="hint">每个角色存一份：面板（生命 / 攻击 / 防御 / 治疗加成 / 暴击 / 爆伤 / 增伤 / 欢愉度 / 充能效率）、速度、星魂、光锥、遗器，所有方案共用。在这里改，或者在行动轴页的角色卡上改，两边是同一份；方案里套用这个角色的模板就会带上这里的配置。某个方案想用别的速度 / 装备，在那张卡上勾“本方案单独”。面板留空 = 按基础值（角色 80 级 + 光锥）。</p>`;
+      <p class="hint">角色面板、速度、星魂和装备默认在所有方案间共享。若只改当前方案，请在行动轴的角色卡上勾选「本方案单独」。面板留空时使用 80 级角色与光锥的基础值。</p>`;
     if (!keys.length) h += `<p class="hint">还没有角色。上面选一个添加，或者在行动轴页给角色卡套用模板。</p>`;
     h += `<div class="ros-grid">`;
     for (const k of keys) {
@@ -6927,9 +7203,14 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
 
   // 手机上的切换标签（只是这台设备的显示偏好）
   const MT_KEY = STORE + "-mtab";
+  function syncMobileTabs() {
+    document.querySelectorAll('#mtabs [role="tab"]').forEach(b => {
+      b.setAttribute("aria-selected", String(pgNow === "ros" ? b.id === "mt-ros" : b.dataset.mt === document.body.dataset.mt));
+    });
+  }
   const setMt = k => {
     document.body.dataset.mt = k;
-    document.querySelectorAll("#mtabs [data-mt]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mt === k)));
+    syncMobileTabs();
     try { localStorage.setItem(MT_KEY, k); } catch (e) {}
   };
   setMt((() => { try { const v = localStorage.getItem(MT_KEY); return ["tl", "tab", "set"].includes(v) ? v : "tl"; } catch (e) { return "tl"; } })());
@@ -6958,7 +7239,16 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const on = !$("t-order").classList.contains("allcols");
     $("t-order").classList.toggle("allcols", on); $("ord-cols").setAttribute("aria-pressed", String(on)); $("ord-cols").textContent = on ? "精简列" : "显示全部列";
   });
-  $("mtabs").addEventListener("click", e => { const b = e.target.closest("[data-mt]"); if (b) { setMt(b.dataset.mt); paint(); window.scrollTo(0, 0); } });
+  $("mtabs").addEventListener("click", e => {
+    const b = e.target.closest('[role="tab"]');
+    if (!b) return;
+    if (b.id === "mt-ros") setPg("ros");
+    else {
+      setMt(b.dataset.mt);
+      if (pgNow === "ros") setPg("axis"); else paint();
+    }
+    window.scrollTo(0, 0);
+  });
   // 行动轴上方的快速调速（手机上显示）：和角色卡的速度是同一个值
   $("qspd").addEventListener("input", e => { const t = e.target; if (t.dataset.f === "spd") { updDefer = true; try { onField(t, false); } finally { updDefer = false; } } });
   $("qspd").addEventListener("change", e => { const t = e.target; if (t.dataset.f === "spd") onField(t, true); });
@@ -8430,6 +8720,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     const R = simulate();
     R_REF = R;
     paint.tl = paint.tab = true; paint();   // 行动轴、两张表（手机上看不见的那块等切过去再画）
+    if (document.activeElement?.dataset.f === "name") renderFormation();
     renderSwStats(R);
     renderUltTargets(R);
     renderSkTargets(R);
@@ -9406,7 +9697,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
     for (let c = 0; c < S.cycles; c++) {
       const a = x(bounds[c]), b = x(bounds[c + 1]);
       if (c % 2 === 1) s += `<rect x="${a}" y="0" width="${b - a}" height="${H}" fill="var(--band)"></rect>`;
-      s += `<text x="${(a + b) / 2}" y="13" font-size="11" fill="var(--muted)" text-anchor="middle">第${c}轮</text>`;
+      s += `<text x="${(a + b) / 2}" y="13" font-size="11" fill="var(--gold)" font-weight="600" text-anchor="middle">第${c}轮</text>`;
     }
     // ticks
     const step = [10, 25, 50, 100, 200].find(st => st * z >= 46) || 200;
@@ -9414,7 +9705,7 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
       s += `<line x1="${x(t)}" x2="${x(t)}" y1="${HEAD - 6}" y2="${H}" stroke="var(--line)" stroke-width="1"></line>`;
       s += `<text x="${x(t)}" y="${HEAD - 9}" font-size="10" fill="var(--muted)" text-anchor="middle">${t}</text>`;
     }
-    for (const bd of bounds) s += `<line x1="${x(bd)}" x2="${x(bd)}" y1="${HEAD - 18}" y2="${H}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="${bd === 0 ? "0" : "4 3"}"></line>`;
+    for (const bd of bounds) s += `<line x1="${x(bd)}" x2="${x(bd)}" y1="${HEAD - 18}" y2="${H}" stroke="var(--accent)" stroke-width="1.2" stroke-opacity=".62" stroke-dasharray="${bd === 0 ? "0" : "4 3"}"></line>`;
     // lanes
     UN.forEach((u, i) => {
       const y = HEAD + LANE * (i + 1);
