@@ -400,3 +400,4 @@
 - tv 360（2026-12-23，tools/fix360.py，差异清单第 222 批）万敌自救先治疗后退出血仇，玲可秘技含行迹 3 回合，桑博六魂按加法。虎克战技的灼烧在天赋判断后施加。托帕战技从账账复制强化快照、清零时解除，明补的首次标记与账账共用，旧配置保留两个可选效果的开关。回归见 tools/axis360.js。
 - tv 361（2026-12-23，tools/fix361.py，差异清单第 223 批，敌人第 34 批）statusOnly 保留状态目标，missAction 只占出招位。afterSpeed 攻击后加速。energyOne 指定单体扣能，needLogos 要求逻各斯在场且非重创。幸运贩售按普通攻击或持续伤害、战技或忆灵技或追加攻击、终结技依次判断奖励。回归见 tools/axis361.js。
 - tv 362（2026-12-23，tools/fix362.py，差异清单第 224 批）限时全队 dbuf 设置 cnt=own 后按施加时在场成员分别计时。skipBorn 跳过获得当回合，布洛妮娅终结技含 LifeStepImmediately，不跳过。旧配置按模板名称、键、时长和目标迁移，保留开关。回归见 tools/axis362.js。
+- tv 363（2026-12-23，tools/fix363.py，差异清单第 225 批，敌人第 35 批）黄泉 redMap 只用于模拟，redBefore 和 red 记录终结技释放前的层数和三刀消层。奇缘攻击在消耗次数前检查命中目标。敌人 800304004/005/007 按追忆刻度分支，千星戍卫按 W5_Guardian_00 的 DoubleStrike、AttackTarget、OnBeingBreak 处理。旧默认出招表无逐次指定时迁移。回归见 tools/axis363.js。
