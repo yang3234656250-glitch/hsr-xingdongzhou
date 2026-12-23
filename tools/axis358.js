@@ -104,7 +104,7 @@ async function run(browser, path) {
       e.off=true;e.value=17;e.target="b";
       const s=get();s.tv=357;
       migrateTpl(s);migrateTpl(s);
-      eq([s.tv,e.off,e.value,e.target,e.note.includes("不计换算暴伤")],[358,true,17,"b",true],"旧配置 "+id);
+      eq([s.tv,e.off,e.value,e.target,e.note.includes("不计换算暴伤")],[init.tv,true,17,"b",true],"旧配置 "+id);
     }
     return checks;
   });
