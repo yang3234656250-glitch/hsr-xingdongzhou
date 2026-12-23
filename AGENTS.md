@@ -66,7 +66,7 @@
 - **共享面板**（2026-10-30 用户要求）：同一角色（`panelKey` = "t" + 模板 id）的面板数值 `PANELF`（hp / atk / def / hb / cr / cd / dmg / el / er / mult）存在 `S.panels`，所有方案共用；`panelSync(S)` 在 `update()` 开头跑：卡片改了就写回面板库，`u.pk` 和键对不上（刚载入 / 刚换模板）就从面板库拉。`u.ownPanel` = 本方案单独面板，不参与。`loadConfig(d, true)`（载入方案 / 导入 / 恢复历史 / 示例）保留当前面板库，撤销和云端同步传 false 原样接收。速度、星魂、光锥、遗器不在面板里。
 - **「角色」页**（2026-11-23，tools/roster1.py）：面板库 `S.panels[键]` 扩成三组：面板数值 `PANELF`、速度 `SPDF`（spd）、装备 `EQF`（eid / ex / lc / lcR / rA / rB / r4 / rP）；`p.g = {s, e}` 标记速度 / 装备组已建。卡片“本方案单独”三个勾：`ownPanel` / `ownSpd` / `ownEq`（勾了的那组不参与）。等于默认值的不存（`PDEF`：eid 0、lcR 1、r4 / ex false）。拉到装备组时 `applyEquip(u)`。老配置（没有 `S.pv`，这版以前存的）第一次对齐时，速度 / 装备和角色库不一样的卡自动勾“单独”（不改结果），之后 `S.pv = 2`。页面切换 `body[data-pg]`（"axis" / "ros"，localStorage `-pg`），角色页 `#roster` 由 `renderRoster()` 画（update() 末尾在角色页时刷新），在角色页改了就删掉对应卡片的 `u.pk` 让它们重新拉。
 - 左栏：方案、单位卡（角色 / 敌人 / 召唤物）、使用说明、阿哈时刻、手动事件、配速助手、导入导出、更新日志；右栏：SVG 行动轴、每轮行动次数、行动顺序。手机宽度 ≤ 920px 用顶部标签切换。
-- 旧配置靠版本字段迁移（`migrateX` / `e2rev` / `migrateTpl`，`tv` 当前是 360）。改模板写法或数据格式时要加迁移（`TPLFIX*` 表 + `fixTpl`）；新字段一律做成“没有就是旧行为”。
+- 旧配置靠版本字段迁移（`migrateX` / `e2rev` / `migrateTpl`，`tv` 当前是 361）。改模板写法或数据格式时要加迁移（`TPLFIX*` 表 + `fixTpl`）；新字段一律做成“没有就是旧行为”。
 - 效果字段、触发、类型、单位字段很多，细节看代码里 `dbEffects()`、`simulate()` 和更新日志。
 - 目标 `efirst` = 敌方单体（第一个敌人卡，tv 48：丹恒战技减速、银狼缺陷）；加速 / 减速挂在别人身上时“持续 N 回合”按持有者自己的回合用 `cnt: "own"`（艾丝妲终结技 tv 48 起这样，用户定的）。
 - 2026-10-31 新加（tv 43～44）：目标 `skpick`（每次施放战技时选，卡片“每次战技目标” u.skTargets）、`lowhp` / `hp50`（按当前生命值）、`elow`（能量 <50% 的一名其他角色）；条件 DB 缩写 `pm` / `px`（[命途或 "=", N]：除自己外该命途至少 / 最多 N 名）、`tge`（伤害增益只给能量上限 ≥N 的目标）、`so: "team"`（任意队友身上有该状态）、`acR: "ult"`（队友触发次数在自己施放终结技时重置）、`mv`（伤害增益只能有一个持有者）；伤害层 `U2ST`（开大时有某状态 = 第二种终结技 u2）、`F2K`（追加攻击用哪条倍率）。千冶•刃的结界状态叫【无量忿怒】（缇宝的叫【结界】，别重名）。
@@ -398,3 +398,4 @@
 - tv 358（2026-12-22，tools/fix358.py，差异清单第 220 批）存护三月七按 Avatar_Mar_7th_00_Ability 的 BPSkill_Shield_Counter 受击前检查护盾，Shield_Mark 在攻击后反击，同批次同一攻击者只反击一次，marchAim 和 counterId 指向攻击者。Sunday_10 和 PlayerBoyServant_30 的 OnAbilityPropertyChange 读取 CriticalDamageBase，linkedCrit 使用直接增益并跳过 converted。迷迷按开拓者面板和迷迷自身增益计算。迁移只改匹配的旧说明。回归见 tools/axis358.js。
 - tv 359（2026-12-23，tools/fix359.py，差异清单第 221 批，敌人第 33 批）MON.sk.giveER 对单体按能量上限和接受者充能算，fixedRatio、fixedE 固定，全体不含特殊资源；点数喷泉按模板 fixedE。advanceSide、advanceRatio 按双方行动距离计算，出招者重置后拉条。bp、kbp 为战技点，bet 为强制虚数削韧和按生命上限扣血（保底 1），trueHp 为生命上限真实伤害。回归见 tools/axis359.js。
 - tv 360（2026-12-23，tools/fix360.py，差异清单第 222 批）万敌自救先治疗后退出血仇，玲可秘技含行迹 3 回合，桑博六魂按加法。虎克战技的灼烧在天赋判断后施加。托帕战技从账账复制强化快照、清零时解除，明补的首次标记与账账共用，旧配置保留两个可选效果的开关。回归见 tools/axis360.js。
+- tv 361（2026-12-23，tools/fix361.py，差异清单第 223 批，敌人第 34 批）statusOnly 保留状态目标，missAction 只占出招位。afterSpeed 攻击后加速。energyOne 指定单体扣能，needLogos 要求逻各斯在场且非重创。幸运贩售按普通攻击或持续伤害、战技或忆灵技或追加攻击、终结技依次判断奖励。回归见 tools/axis361.js。
