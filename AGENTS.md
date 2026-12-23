@@ -399,3 +399,4 @@
 - tv 359（2026-12-23，tools/fix359.py，差异清单第 221 批，敌人第 33 批）MON.sk.giveER 对单体按能量上限和接受者充能算，fixedRatio、fixedE 固定，全体不含特殊资源；点数喷泉按模板 fixedE。advanceSide、advanceRatio 按双方行动距离计算，出招者重置后拉条。bp、kbp 为战技点，bet 为强制虚数削韧和按生命上限扣血（保底 1），trueHp 为生命上限真实伤害。回归见 tools/axis359.js。
 - tv 360（2026-12-23，tools/fix360.py，差异清单第 222 批）万敌自救先治疗后退出血仇，玲可秘技含行迹 3 回合，桑博六魂按加法。虎克战技的灼烧在天赋判断后施加。托帕战技从账账复制强化快照、清零时解除，明补的首次标记与账账共用，旧配置保留两个可选效果的开关。回归见 tools/axis360.js。
 - tv 361（2026-12-23，tools/fix361.py，差异清单第 223 批，敌人第 34 批）statusOnly 保留状态目标，missAction 只占出招位。afterSpeed 攻击后加速。energyOne 指定单体扣能，needLogos 要求逻各斯在场且非重创。幸运贩售按普通攻击或持续伤害、战技或忆灵技或追加攻击、终结技依次判断奖励。回归见 tools/axis361.js。
+- tv 362（2026-12-23，tools/fix362.py，差异清单第 224 批）限时全队 dbuf 设置 cnt=own 后按施加时在场成员分别计时。skipBorn 跳过获得当回合，布洛妮娅终结技含 LifeStepImmediately，不跳过。旧配置按模板名称、键、时长和目标迁移，保留开关。回归见 tools/axis362.js。
