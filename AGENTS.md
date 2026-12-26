@@ -402,3 +402,4 @@
 - tv 362（2026-12-23，tools/fix362.py，差异清单第 224 批）限时全队 dbuf 设置 cnt=own 后按施加时在场成员分别计时。skipBorn 跳过获得当回合，布洛妮娅终结技含 LifeStepImmediately，不跳过。旧配置按模板名称、键、时长和目标迁移，保留开关。回归见 tools/axis362.js。
 - tv 363（2026-12-23，tools/fix363.py，差异清单第 225 批，敌人第 35 批）黄泉 redMap 只用于模拟，redBefore 和 red 记录终结技释放前的层数和三刀消层。奇缘攻击在消耗次数前检查命中目标。敌人 800304004/005/007 按追忆刻度分支，千星戍卫按 W5_Guardian_00 的 DoubleStrike、AttackTarget、OnBeingBreak 处理。旧默认出招表无逐次指定时迁移。回归见 tools/axis363.js。
 - tv 364（2026-12-23，tools/fix364.py，差异清单第 226 批）用户选定云璃勘破在实际反击时结算。guardCast 只记开大，yunKind 在追击记录上区分斩和灭。格挡期间禁用终结技，连续开大排队等解除。追击后再开大时旧 hit2 不可移除新格挡。回归见 tools/axis364.js。
+- tv 365（2026-12-26，tools/fix365.py，差异清单第 227 批，没有引擎改动）万敌 E4 受击回复 hit → hit2，E2 / E4 的 dbuf bk e2 / e4 → `st:血仇`（退出【血仇】时移除），秘技补嘲讽（start enemies d 1，默认关）；流萤【强化版】天赋补 start energy atl 50。星魂效果改了说明的用 fix346 的 KEEP 写法把旧开关带到新条目上。回归见 tools/axis365.js。
