@@ -8134,13 +8134,13 @@ const BGR={"1503":{"s":[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,1
   function giHtml() {
     const nm = (A, id) => { const x = A.find(y => y.id === id); return x ? esc(x.name) : ""; };
     let h = `<details class="gi" id="gi"${GI.list || GI.open ? " open" : ""}><summary><b>从游戏导入角色</b><span class="hint">自动填面板、速度、星魂、光锥、遗器</span></summary>
-      <div class="gi-way"><b>方法一：UID</b><span class="hint">展柜里的角色，手机电脑都能用，速度带小数</span>
+      <div class="gi-way"><b>方法一：UID</b><span class="hint">展柜里的角色，游戏用中文就行，手机电脑都能用，速度带小数</span>
         <div class="row"><label>UID <input type="text" inputmode="numeric" id="gi-uid" value="${esc(GI.uid)}" placeholder="9 位数字" maxlength="10"></label><a class="gi-link" id="gi-open" target="_blank" rel="noopener noreferrer"${/^\d{9,10}$/.test(GI.uid) ? ` href="https://api.mihomo.me/sr_info_parsed/${GI.uid}?lang=cn"` : ""}>打开数据页</a></div>
         <p class="hint">先在游戏个人资料里把角色放进展柜并打开“显示角色详情”。打开数据页后全选、复制，粘贴到下面（会自动识别）。数据来自第三方网站 api.mihomo.me。</p>
         <textarea id="gi-txt" rows="2" spellcheck="false" placeholder="粘贴到这里" aria-label="粘贴数据页内容"></textarea></div>
       <div class="gi-way"><b>方法二：扫描工具的文件</b><span class="hint">一次导入全部角色，只有电脑版</span>
-        <div class="row"><label class="ult-pick file-btn" for="gi-file">选择导出的 JSON <input type="file" id="gi-file" accept=".json,application/json"></label><a href="https://github.com/kel-z/HSR-Scanner/releases/latest" target="_blank" rel="noopener noreferrer">下载 HSR-Scanner</a></div>
-        <p class="hint">HSR-Scanner 识别游戏画面上的文字，不改游戏。游戏要先切成英文、16:9 分辨率，扫描时勾上角色、光锥、遗器。画面上的速度副词条没有小数，导入前请按游戏面板改一下速度。也认 reliquary-archiver 导出的文件。</p></div>
+        <div class="row"><label class="ult-pick file-btn" for="gi-file">选择导出的 JSON <input type="file" id="gi-file" accept=".json,application/json"></label><a href="https://github.com/kel-z/HSR-Scanner/releases/latest" target="_blank" rel="noopener noreferrer">下载 HSR-Scanner</a><a href="https://github.com/IceDynamix/reliquary-archiver/releases" target="_blank" rel="noopener noreferrer">下载 reliquary-archiver</a></div>
+        <p class="hint"><b>HSR-Scanner</b>：识别游戏画面上的文字。它只认英文，扫描前要把游戏文字切成英文（扫完可以切回中文）、分辨率设成 16:9，并勾上角色、光锥、遗器。画面上的速度副词条没有小数，导入前请按游戏面板改一下速度。</p><p class="hint"><b>reliquary-archiver</b>：游戏用中文就行，速度也带小数。它读的是登录时的网络数据，不看画面：停在“点击进入”界面时打开它，等它提示后再进游戏，然后点 Save。两个都是第三方工具，不是官方的，要不要用请自己决定。</p></div>
       <p class="gi-msg" role="status">${esc(GI.msg)}</p>`;
     if (GI.list) {
       h += `<div class="row"><button type="button" class="primary" data-gia="go">导入勾选的角色</button><button type="button" class="ghost" data-gia="all">全选</button><button type="button" class="ghost" data-gia="none">全不选</button><button type="button" class="ghost" data-gia="x">取消</button></div><div class="gi-list">`;
