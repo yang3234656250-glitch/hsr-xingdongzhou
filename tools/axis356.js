@@ -69,7 +69,11 @@ async function run(browser, path) {
     });
     for(const [parent,pet] of [["自动机兵•灰熊","自动机兵•蜘蛛（灰熊）"],...["肃风","缃叶","繁花","嘉实"].map(k=>["弗有垂暮的不老仙",k+"之杪（不老仙）"])]){
       probe([parent,pet],({smnDo},o,z)=>{
-        eq(!!z.gone,true,"等召唤");
+        if(parent==="弗有垂暮的不老仙" && MON.m.find(m=>m.n===parent).smP){
+          eq([!!z.gone,!!z.smwW],[false,false],"被动召唤开局在场 "+pet);
+          // tv 366 起不会自动待召。另设离场状态，独立验证召唤映射。
+          z.gone=z.smwW=true;
+        }else eq(!!z.gone,true,"等召唤");
         const idx=Object.keys(MON.m.find(m=>m.n===parent).smn).find(i=>MON.sk[i].d.includes(pet.split("（")[0]));
         smnDo(o,+idx,MON.sk[idx]);eq(!!z.gone,false,"召唤 "+pet);
       },es=>es[1].smw=true);
