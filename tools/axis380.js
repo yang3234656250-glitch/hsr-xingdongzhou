@@ -56,10 +56,10 @@ async function run(browser, path) {
     eq(seq.slice(0,3),["复还","繁生","折叶"],"默认先复还");
     eq(marks,["反击状态","反击","反击","反击"],"跨回合反击");
     const broken=fight({tough:30})[1];
-    eq(broken.filter(x=>x.startsWith("反击")),["反击状态","反击状态结束"],"击破不反击，恢复不自动重开");
+    eq(broken.filter(x=>x.startsWith("反击")),["反击状态","反击状态结束","反击状态","反击状态结束","反击状态","反击状态结束","反击状态"],"击破不反击，恢复后重新施放复还");
     eq(fight({skOv:{"1":1139}})[1],[],"手排首招");
     eq(fight({seq:[1139]})[0].every(n=>n==="折叶"),true,"自定义循环");
-    eq(fight({},leaf+"（幻象）")[0][0],"繁生","幻象保留原循环");
+    eq(fight({},leaf+"（幻象）")[0][0],"复还","幻象同一 AI");
     eq(fight({seq:[1398,1139]})[1].includes("反击状态结束"),false,"手排复还同样持续");
     probe([leaf],(t,en)=>{
       const q=MON.m.find(m=>m.n===leaf).q;
