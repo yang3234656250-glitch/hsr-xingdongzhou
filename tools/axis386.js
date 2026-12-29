@@ -71,8 +71,8 @@ async function run(browser, path) {
       hp(en,60);hp(p,50);
       Object.assign(en,{phs:[60,500],ph:0});
       const rec=run(t,160,[p,en]);
-      eq([en.ph,en.ehc,p.ehc,rec.cut],[1,500,0,0.5],"部件和首领均致命才打断");
-      eq(t.swRe.map(q=>q.re),[0.5],"续放只保留未打部分");
+      eq([en.ph,en.ehc,p.ehc,rec.cut],[1,500,0,undefined],"部件锁血不触发打断");
+      eq(t.swRe.map(q=>q.re),[],"重创不算退场");
     },prep);
     probe([null,null],(t,en,z)=>{
       hp(en,40);hp(z,100);
