@@ -45,8 +45,8 @@ async function run(browser, path) {
     const run=(t,a,k)=>{for(const e of t.fx(a,k))t.apply(e,a,a.color)};
     for(const eid of [5,6])probe(1314,eid,(t,a,{b})=>{
       b.st["收债人"]={by:a.id};a.cnt=0;a.lastAct="basic";
-      t.atkAct(a,false,"basic");eq(a.cnt,3,"翡翠扩散只计一次");
-      t.atkAct(a,true,"fua");eq(a.cnt,3,"本人天赋追击不充能");
+      t.atkAct(a,false,"basic");eq(a.cnt,eid===6?6:3,"六魂本人也持有收债人");
+      t.atkAct(a,true,"fua");eq(a.cnt,eid===6?6:3,"本人天赋追击不充能");
     });
     for(const event of ["break","ekill"])probe(1315,4,(t,a,{x,y,z})=>{
       run(t,a,"skill");
