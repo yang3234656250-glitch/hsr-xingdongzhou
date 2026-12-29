@@ -10,7 +10,8 @@ class Fix:
         self.s = open(path, encoding='utf-8').read()
         assert f'if (s.tv >= {tv - 1}) return;' in self.s, '页面 tv 不是 %d' % (tv - 1)
         ld = lambda n: json.load(open(f'{src}/{n}.json', encoding='utf-8'))
-        self.SK, self.CH, self.RK, self.TR = ld('character_skills'), ld('characters'), ld('character_ranks'), ld('character_skill_trees')
+        if src is not None:  # 仅修改引擎时可显式跳过外部技能表
+            self.SK, self.CH, self.RK, self.TR = ld('character_skills'), ld('characters'), ld('character_ranks'), ld('character_skill_trees')
         self.DB = self.grab('DB'); self.DMG = self.grab('DMG'); self.XR = self.grab('XR')
         self.C = {c['id']: c for c in self.DB['chars']}
         self.OLD = {c['id']: [(e.get('n'), e.get('t')) for e in c.get('eff', []) if e.get('y') != 'info'] for c in self.DB['chars']}   # 改之前的说明和触发（脚本里会原地改效果）

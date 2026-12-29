@@ -409,3 +409,4 @@
 
 - tv 367（2026-12-28，tools/fix367.py，差异清单第 228 批）ENo 按原卡位改选，attackable 动态过滤离场、余威，潜伏只限制主选。hitN 使用实际相邻数，attackVariant 统一饮月强化段位和指定技能。tools/axis367.js 覆盖边位回能、双智识保底、潜伏与余威。axis356.js 同步 tv 366 不老仙被动召唤开局在场规则。
 - tv 368（2026-12-28，tools/fix368.py，差异清单第 229 批）ultLock 统一云璃格挡、流萤完全燃烧和乱破结印。自动等待、单次安排记失败、连续追加次数排队。doDBuf 保留原 bk，用 untilState 记录状态持有者和名称，endSt 同步移除星期日蒙福者、缇宝和海瑟音结界的相关效果。缇宝秘技神启从首回合开始计数。tools/axis368.js 覆盖满能量、换目标、提前解除和完整行动轴快照。
+- tv 369（2026-12-29，tools/fix369.py，差异清单第 230 批）doDBuf 会给候场卡分发全场效果。resetEnemyEffects 在三条重置路径保留 fieldAura 和 sparkAura，条件按新目标重新判断。只给核对过的组加标记，不要把所有 d 0 当作光环。tools/axis369.js 覆盖条件、重复登场和来源离场。纯引擎脚本可传 None 给 Fix 的 src 跳过外部技能表。
