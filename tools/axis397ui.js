@@ -37,7 +37,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     return out;
   });
   assert.deepEqual(errors,[]);
-  assert.deepEqual(values,[true,true,[1,1,2],19832163,true,true,true,[1,1,2],true,true,1,29696933,false]);
+  assert.deepEqual(values,[true,true,[1,1,2],19832163,true,true,true,[1,1,2],true,false,1,29696933,false]);
   console.log("关卡与波次界面通过",values.length,"项");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

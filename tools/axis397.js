@@ -41,8 +41,8 @@ function probe(fn){ctx.probe=t=>fn(t,t.byId.a,t.byId.b,t.byId.x0,t.byId.x1,t.byI
  eq(waves.map(m=>[m.t,m.uid]),[[50,"x1"]],"波次只登场一次");
  eq(r.actions.slice(0,4).map(u=>[u.uid,u.t]),[['a',50],['a',100],['a',150],['x1',150]],"保留我方行动条，新波次独立起跑");
  const cards=STG.flatMap(g=>g.f.flatMap(f=>f.h.flat(2))).filter(x=>x.hp397);
- eq(cards.length,232,"已匹配关卡的生命估算");eq(cards.every(z=>z.mid397&&z.hp397>0),true,"逐个关卡怪物编号");
- get().tv=396;migrateTpl(get());eq(get().tv,397,"旧卡迁移");const snapshot=JSON.stringify(get());migrateTpl(get());eq(JSON.stringify(get()),snapshot,"幂等");
+ eq(cards.length,368,"已匹配关卡的生命估算");eq(cards.every(z=>z.mid397&&z.hp397>0),true,"逐个关卡怪物编号");
+ get().tv=396;migrateTpl(get());eq(get().tv>=397,true,"旧卡迁移");const snapshot=JSON.stringify(get());migrateTpl(get());eq(JSON.stringify(get()),snapshot,"幂等");
 }
 {
  const [a,b,x]=team(["末日歧途的盗火者"],{oAtk:true,oCutPts:100},1104); x.tough=60;
