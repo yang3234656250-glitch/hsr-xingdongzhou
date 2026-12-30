@@ -120,7 +120,10 @@ async function run(browser, path, saved) {
       reset([...allies,unit("en",132,{kind:"enemy",atkWho:"all"})]);
       ids.forEach((id,j)=>{let u=allies[j];applyDb(u,id);u.eid=eid;u.autoUlt=true;applyEquip(u)});
       const r=sim();
-      teams.push({ids,eid,acts:r.actions.map(a=>[a.t.toFixed(7),a.uid,a.act,a.energy,a.sp,!!a.extra,a.frz]),ults:r.ultMarks.map(a=>[a.t.toFixed(7),a.uid])});
+      // 不同版本模板效果条数不同，召唤物的自动编号会变化，按主人和召唤键比较。
+      const summons=get().units.filter(u=>u.sm);
+      const nameOf=id=>{ const z=summons.find(u=>u.id===id); return z ? JSON.stringify([z.sm.owner,z.sm.key,z.name]) : id; };
+      teams.push({ids,eid,acts:r.actions.map(a=>[a.t.toFixed(7),nameOf(a.uid),a.act,a.energy,a.sp,!!a.extra,a.frz]),ults:r.ultMarks.map(a=>[a.t.toFixed(7),nameOf(a.uid)])});
     }
     return {report,states,teams};
   }, saved);

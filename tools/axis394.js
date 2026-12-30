@@ -38,12 +38,26 @@ async function check(browser, file, oldVersion, data) {
       try {simulate()} finally {window.probe=null}
     }
     const dmg=db=>db.filter(x=>x[0]==="dmg" && x[2]===240).length;
+    const changes=[];
     const saved=data.configs.map(c=>{
       set(structuredClone(init));
       loadConfig(c,false);
-      const r=simulate();
-      return {actions:r.actions.map(a=>[a.t,a.uid,a.turn,a.act,a.sp,a.energy,!!a.extra]),
-        ults:r.ultMarks.map(m=>[m.t,m.uid]),fua:r.marks.filter(m=>m.key&&m.label==="追击").map(m=>[m.t,m.uid])};
+      const snapshot=()=>{
+        const r=simulate();
+        return {actions:r.actions.map(a=>[a.t,a.uid,a.turn,a.act,a.sp,a.energy,!!a.extra]),
+          ults:r.ultMarks.map(m=>[m.t,m.uid]),fua:r.marks.filter(m=>m.key&&m.label==="追击").map(m=>[m.t,m.uid])};
+      };
+      const actual=snapshot();
+      if (data.oldDawn && get().units.some(u=>/^破晓战队•(曙光|灰烬|苍翼|赤焰)$/.test(u.mon))) {
+        // 普通四形态在 396 改为双行动。对旧版本逐事件比较时单独再跑一次兼容模式。
+        get().dg.legacyDawn=true;
+        const compat=snapshot();
+        if(JSON.stringify(actual)!==JSON.stringify(compat)) changes.push({index:data.configs.indexOf(c)+1,
+          actions:[compat.actions.length,actual.actions.length],ults:[compat.ults.length,actual.ults.length],
+          first:actual.actions.findIndex((a,i)=>JSON.stringify(a)!==JSON.stringify(compat.actions[i]))+1});
+        return compat;
+      }
+      return actual;
     });
     const old=[];
     for(const id of [1204,1213]){
@@ -220,7 +234,7 @@ async function check(browser, file, oldVersion, data) {
       eq(d.tw.map(([,w])=>Math.round(w*100)),[20,20,20,20,20],"全体均分技能保持原文");
       eq(d.hits,undefined,"全体均分不增加弹射段");
     });
-    return {saved,checks};
+    return {saved,checks,changes};
   }, {oldVersion,data});
   assert.deepEqual(errors,[]);
   await page.close();
@@ -232,8 +246,9 @@ async function check(browser, file, oldVersion, data) {
   const browser=await chromium.launch();
   try {
     const prev=before?await check(browser,before,true,{configs}):{};
-    const next=await check(browser,file,false,{configs,old:prev.old});
+    const next=await check(browser,file,false,{configs,old:prev.old,oldDawn:!!before&&!fs.readFileSync(before,"utf8").includes("legacyDawn")});
     if(before) assert.deepEqual(next.saved,prev.saved);
+    if(next.changes.length) console.log("破晓战队使用新版 AI 的实际差异",next.changes);
     console.log("通过",next.checks,"项，方案",configs.length,"份，行动",next.saved.reduce((n,r)=>n+r.actions.length,0),"次，终结技",next.saved.reduce((n,r)=>n+r.ults.length,0),"次");
   } finally {await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,350),e.stack?.split("\n").slice(-3));process.exitCode=1});

@@ -60,7 +60,7 @@ async function run(browser, path) {
       eq(event?.w,({1259:-cap*.2,1264:-cap*.3,358:-10,1494:-5})[i]??-cap*.5,"扣能 "+i);
     }
     for(const i of [101,1376]) for(const off of [true,false]){
-      probe([bySkill(i),"被操弄的逻各斯"],({byId,enemyResources},en,z)=>{
+      probe([bySkill(i),i===1376?"被操弄的逻各斯（承露天人）":"被操弄的逻各斯"],({byId,enemyResources},en,z)=>{
         z.zcS=off;
         const a=byId.a;a.e=100;
         enemyResources(en,MON.sk[i],i,[a],a);
