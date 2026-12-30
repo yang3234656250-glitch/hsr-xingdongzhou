@@ -1,4 +1,5 @@
-// node tools/axis354.js <tv353.html> index.html
+// node tools/axis354.js <tv353.html> index.html [改动前的页面.html]
+// 第一个版本用来检验历史迁移。跨版本复测时，用可选的第三个文件核对全部模板队伍。
 // 直接调用两版页面模拟器，测试页不连接云端，也不读写用户存档。
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
@@ -132,12 +133,13 @@ async function run(browser, path, saved) {
   try {
     const before=await run(b,process.argv[2]);
     const after=await run(b,process.argv[3],before.states);
+    const reference=process.argv[4]?await run(b,process.argv[4],before.states):before;
     const r=after.report;
     const times=(key,id="A")=>r[key].filter(a=>a[0]===id).map(a=>a[1]);
     const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+" vs "+b);
     const ids=k=>r[k].slice(0,2).map(a=>a[0]).join("");
     for(const k of ["repull","20019","23008","23063","extra","frozen"])console.log(k,JSON.stringify(r[k].slice(0,5)));
-    console.log("受影响的模板组",after.teams.filter((v,i)=>JSON.stringify(v)!==JSON.stringify(before.teams[i])).map(v=>[v.ids,v.eid]));
+    console.log("受影响的模板组",after.teams.filter((v,i)=>JSON.stringify(v)!==JSON.stringify(reference.teams[i])).map(v=>[v.ids,v.eid]));
     assert.equal(ids("tie"),"AB"); assert.equal(ids("group"),"BA"); assert.equal(ids("repull"),"AB");
     assert.equal(before.report.repull[0][0],"B");
     near(times("base")[0],100); near(times("base","B")[0],80);
@@ -169,7 +171,7 @@ async function run(browser, path, saved) {
     assert.deepEqual(r.ocean.slice(0,4),[150,150,150,140]);
     assert.deepEqual(r.migrated,r[20019]);
     assert.ok(r.ultCount>0);
-    assert.deepEqual(after.teams,before.teams);
+    assert.deepEqual(after.teams,reference.teams);
     console.log("通过",after.teams.length,"组模板");
   } finally {await b.close()}
 })().catch(err=>{console.error(err.message.slice(0,600),err.stack.split("\n").slice(-3));process.exitCode=1});
