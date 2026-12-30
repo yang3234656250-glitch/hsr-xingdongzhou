@@ -119,5 +119,5 @@ for(const [priority,expected] of [[true,[255,270,285]],[false,[240,285,285]]]){
  const [a,b,x]=team(["银鬃近卫"],{},1405);x.monWeak="冰";a.anaOrder="风火冰雷物量虚";a.bounceCut398=5;
  probe((t,u,v,x)=>{t.atkAct(u,false,"skill");eq(x.tcur,240,"首段种风后其余四段削韧");});
 }
-get().tv=397;migrateTpl(get());eq(get().tv,398,"迁移到 TV398");
+get().tv=397;migrateTpl(get());eq(get().tv>=398,true,"迁移到 TV398");
 console.log("关卡与基础机制通过",checks,"项");

@@ -1,0 +1,28 @@
+name: 行动轴回归
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'tools/axis3*.js'
+      - 'tools/*399.cjs'
+      - '.github/workflows/axis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 准备独立的 Playwright
+        run: npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/axis" playwright@1.56.1
+      - name: 对照历史版本并运行全部测试
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/axis/node_modules"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node tools/regression399.cjs --jobs=2
