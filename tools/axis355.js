@@ -61,7 +61,7 @@ async function run(browser, path) {
     }
     for(const eid of [0,1])probe(1108,eid,({fx,apply},a,{x,y,z})=>{
       for(const e of fx(a,"skill")) if(e.type==="dot") apply(e,a,a.color);
-      eq([x,y,z].map(u=>u.dots[0]?.n),[2,2,1+eid],"风化");
+      eq([x,y,z].map(u=>u.dots[0]?.n),[1+eid,3,1],"风化（tv 394，主目标 y 首段后再按 y、x、z 轮分）");
     });
     probe(1307,0,({dotHit,dotRecs},a,{y})=>{
       dotHit(y,{k:"奥迹",src:a.id,v:100,n:1,adjV:180},1,"turn");
