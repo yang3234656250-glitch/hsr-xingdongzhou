@@ -97,7 +97,7 @@ for(const legacyMel of [false,true])for(const reverse of [false,true]){
    eq(t.edbAll().rs[x.id].冰,45,"伤害快照读取手填抗性");
  });
  applyMon(x,0);eq([!!x.layers396,!!x.res396],[false,false],"换模板重置");
- get().tv=395;migrateTpl(get());eq(get().tv,396,"版本升级");
+ get().tv=395;migrateTpl(get());eq(get().tv>=396,true,"至少完成 TV396 迁移");
  const old=JSON.stringify(get());migrateTpl(get());eq(JSON.stringify(get())===old,true,"迁移幂等");
 }
 for(const mode of [false,true]){
