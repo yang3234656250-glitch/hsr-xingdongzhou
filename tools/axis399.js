@@ -106,5 +106,5 @@ for (const inverse399 of [false,true]){
  eq(first399(a,[]).cause,"事件数量","无另一侧");
  for(const k of ["行动值","回能","伤害","增益覆盖","优先级","削韧"])eq(rows399(r,k).length>0,true,k);
 }
-get().tv=398;migrateTpl(get());eq(get().tv,399,"迁移");
+get().tv=398;migrateTpl(get());eq(get().tv>=399,true,"迁移");   // tv 400 起只要求迁移到不低于 399
 console.log("TV399 引擎通过",checks,"项");
